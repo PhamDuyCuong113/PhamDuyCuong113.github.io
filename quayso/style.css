@@ -119,3 +119,16 @@ h1{margin:12px 0}
 #issue:empty{display:none}
 #discard{width:30%;height:46px}
 #save{height:46px;font-size:16px;width:65%}
+#pairing{text-align:center;margin-top:15px;font-size:14px}
+#pair,#requests div{display:flex;align-items:center;justify-content:center;gap:9px;flex-wrap:wrap}
+#pairing button{color:#146448;font-size:14px;padding:8px 10px}
+#pairing #code{width:155px;height:42px;border:1px solid #dacbb9;border-radius:12px;text-align:center;background:white}
+#code:not(:placeholder-shown){font-size:19px;letter-spacing:3px}
+#roomStatus{line-height:1.6;overflow-wrap:anywhere}
+#roomStatus output{display:block;letter-spacing:5px;font-size:24px;color:#b01428;font-weight:800}
+#pairing #leave{margin:auto;color:#ba1d30}
+#pairing #join,#requests button:first-of-type{border-radius:24px;background:#e6f1e9;padding:10px 17px}
+#remoteDraw{margin-top:16px;text-align:center}
+#trigger{background:#106449;box-shadow:0 3px #083e2d;font-size:16px;height:46px}
+#remoteResult{margin-top:12px;color:#126346}
+#pairing:has(#code:not([hidden])){margin-bottom:18px}

@@ -1,11 +1,12 @@
 const $ = selector => document.querySelector(selector)
 const isControl = location.hash === '#control'
-const port = new BroadcastChannel('draw:' + location.pathname)
+const port = createRoomPort(isControl)
 addEventListener('hashchange', () => {
   if (isControl !== (location.hash === '#control')) location.reload()
 })
 if (isControl) controlScreen()
 else drawScreen()
+port.mount()
 
 function controlScreen() {
   document.title = 'Điều khiển quay số'
@@ -31,7 +32,7 @@ function controlScreen() {
   function disconnect() {
     lock()
     $('strong').textContent = 'Mất kết nối'
-    $('p').textContent = 'Hãy mở trang quay số trong một tab khác của cùng trình duyệt.'
+    $('p').textContent = $('#pair') ? 'Nhập mã phòng từ máy tính hoặc mở trang quay số ở tab khác.' : 'Hãy mở trang quay số trong một tab khác của cùng trình duyệt.'
   }
   let session, timeout, lastSeen = Date.now()
   function connect() {
@@ -51,13 +52,20 @@ function controlScreen() {
       connect()
       return
     }
+    if (data.type === 'reset') {
+      session = revision = undefined
+      clearTimeout(timeout)
+      disconnect()
+      return
+    }
     if (data.type !== 'state' && data.type !== 'pulse') return
-    if (session && data.session !== session) return
+    if (!port.remote && session && data.session !== session) return
     lastSeen = Date.now()
     if (data.type === 'pulse') {
       if (!session) connect()
       return
     }
+    if (port.remote && session !== data.session) revision = undefined
     session = data.session
     clearTimeout(timeout)
     $('#scope').textContent = data.scope
@@ -135,7 +143,7 @@ function controlScreen() {
   timeout = setTimeout(disconnect, 4000)
   connect()
   setInterval(() => {
-    if (Date.now() - lastSeen > 6500) {
+    if (!port.remote && Date.now() - lastSeen > 6500) {
       session = revision = undefined
       disconnect()
       connect()
@@ -222,7 +230,7 @@ function syncPanel(message = '', saved = false) {
     : busy ? 'Đang quay, vui lòng đợi…'
     : range ? 'Khoảng hiện tại: ' + $('#low').value + ' đến ' + $('#high').value
     : 'Danh sách hiện tại: ' + $('#values').value
-  port.postMessage({type:"state", session, queue, end, round: nextRound(), revision, scope, message, saved, locked: busy || mode === 'names'})
+  port.postMessage({type:"state", session, queue, end, round: nextRound(), revision, scope, message, saved, busy, last:historyByMode.numbers.at(-1), locked: busy || mode === 'names'})
 }
 
 function title() {
@@ -246,6 +254,11 @@ port.onmessage = ({data}) => {
     if (data.type !== 'command' || data.session !== session) return
     if (busy || mode !== 'numbers') return syncPanel('Chưa thể thay đổi lượt quay.')
     if (data.revision !== revision) return syncPanel('Danh sách đã thay đổi. Hãy kiểm tra lại.')
+    if (data.action === 'spin') {
+      $('main > form').requestSubmit()
+      if (!error.hidden) syncPanel(error.textContent)
+      return
+    }
     const saving = data.action === 'set'
     if (saving) {
       if (!Array.isArray(data.values) || !data.values.length || data.values.length > 1000)

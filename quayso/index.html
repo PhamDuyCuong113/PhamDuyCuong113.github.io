@@ -6,6 +6,8 @@
 <title>Quay số may mắn • Giáng sinh</title>
 <link rel="stylesheet" href="style.css">
 <script defer src="winter.js"></script>
+<script defer src="firebase-config.js"></script>
+<script defer src="room.js"></script>
 <script defer src="draw.js"></script>
 </head>
 <body>
@@ -66,6 +68,23 @@
 <h2></h2>
 <ol id="queue"></ol>
 <button type="button" id="cancel" disabled>Xóa tất cả lượt đã đặt</button>
+</section>
+</template>
+<template id="roomUI">
+<section id="pairing">
+<form id="pair">
+<input id="code" type="text" required maxlength="6" pattern="[0-9]{6}" inputmode="numeric" autocomplete="off" placeholder="Mã phòng 6 số" aria-label="Mã phòng">
+<button id="join">Kết nối</button>
+</form>
+<div id="roomStatus" role="status"></div>
+<div id="requests"></div>
+<button id="leave" hidden>Ngắt kết nối</button>
+</section>
+</template>
+<template id="phoneUI">
+<section id="remoteDraw" hidden>
+<button class="spin" id="trigger">Quay số trên máy tính</button>
+<div id="remoteResult" aria-live="polite"></div>
 </section>
 </template>
 <audio src="assets/bell.mp3" preload="auto"></audio>

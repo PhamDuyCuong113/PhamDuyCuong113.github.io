@@ -1,0 +1,33 @@
+{
+  "rules": {
+    "rooms": {
+      "$room": {
+        ".read": "auth != null && data.child('owner').val() === auth.uid",
+        ".write": "auth != null && $room.matches(/^[0-9]{6}$/) && ((data.child('owner').val() === auth.uid && !newData.exists()) || ((!data.exists() || data.child('expires').val() <= now) ? (newData.child('owner').val() === auth.uid && !newData.hasChild('guest') && !newData.hasChild('state') && !newData.hasChild('requests') && !newData.hasChild('command')) : data.child('owner').val() === auth.uid))",
+        ".validate": "newData.hasChildren(['owner','expires']) && newData.child('owner').isString() && newData.child('expires').isNumber() && newData.child('expires').val() <= now + 43200000",
+        "requests": {
+          "$uid": {
+            ".read": "auth != null && auth.uid === $uid",
+            ".write": "auth != null && auth.uid === $uid && data.parent().parent().child('expires').val() > now && (!newData.exists() || (data.parent().parent().child('online').val() === true && !data.exists() && !data.parent().parent().child('guest').exists()))",
+            ".validate": "newData.isString() && newData.val().matches(/^[0-9]{4}$/)"
+          }
+        },
+        "guest": {
+          ".read": "auth != null && data.parent().child('expires').val() > now && (data.val() === auth.uid || data.parent().child('requests').child(auth.uid).exists())",
+          ".write": "auth != null && data.val() === auth.uid && !newData.exists()"
+        },
+        "state": {
+          ".read": "auth != null && data.parent().child('guest').val() === auth.uid && data.parent().child('expires').val() > now",
+          ".validate": "newData.isString() && newData.val().length < 200000"
+        },
+        "command": {
+          ".write": "auth != null && data.parent().child('guest').val() === auth.uid && data.parent().child('expires').val() > now && data.parent().child('online').val() === true && !data.exists() && newData.exists()",
+          ".validate": "newData.isString() && newData.val().length < 30000"
+        },
+        "online": {
+          ".read": "auth != null && data.parent().child('guest').val() === auth.uid && data.parent().child('expires').val() > now"
+        }
+      }
+    }
+  }
+}
