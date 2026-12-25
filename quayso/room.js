@@ -250,6 +250,10 @@ function createRoomPort(phone) {
         }
       }))
     } catch (e) {
+      if (e.code?.startsWith('auth/')) {
+        reset('Không thể đăng nhập Firebase. Kiểm tra mạng và thử lại.')
+        return
+      }
       reset(e.message.startsWith('Firebase chưa') ? e.message : phone ?
         'Không vào được phòng. Kiểm tra mã và kết nối mạng.' : 'Không mở được phòng. Hãy thử lại.')
     }

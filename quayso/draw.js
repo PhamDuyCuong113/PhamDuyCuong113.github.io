@@ -31,8 +31,16 @@ function controlScreen() {
   lock()
   function disconnect() {
     lock()
-    $('strong').textContent = 'Mất kết nối'
-    $('p').textContent = $('#pair') ? 'Nhập mã phòng từ máy tính hoặc mở trang quay số ở tab khác.' : 'Hãy mở trang quay số trong một tab khác của cùng trình duyệt.'
+    if (port.remote || !state) {
+      $('#scope').textContent = ''
+      $('#pending').hidden = true
+      $('#queue').replaceChildren()
+      if (!editor.hidden) expand(false)
+      $('#rows').replaceChildren()
+      $('.result small').textContent = 'Lượt quay số tiếp theo'
+    }
+    $('strong').textContent = port.remote ? 'Đang kết nối…' : 'Chưa kết nối'
+    $('p').textContent = port.remote ? '' : $('#pair') ? 'Nhập mã phòng từ máy tính hoặc mở trang quay số ở tab khác.' : 'Hãy mở trang quay số trong một tab khác của cùng trình duyệt.'
   }
   let session, timeout, lastSeen = Date.now()
   function connect() {
@@ -53,6 +61,8 @@ function controlScreen() {
       return
     }
     if (data.type === 'reset') {
+      state = undefined
+      saving = false
       session = revision = undefined
       clearTimeout(timeout)
       disconnect()
