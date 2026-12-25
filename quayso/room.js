@@ -33,7 +33,24 @@ function createRoomPort(phone) {
         transmit({action:'spin',type:'command',revision:state.revision,session:state.session})
       }
     } else {
-      $('main').append(ui)
+      const screen = document.createElement('div')
+      screen.id = 'drawScreen'
+      $('main').before(screen)
+      screen.append($('main'))
+      const footer = document.createElement('footer')
+      footer.id = 'roomFooter'
+      footer.append(ui)
+      screen.after(footer)
+      document.body.classList.add('drawHost')
+      const phoneLink = document.createElement('a')
+      phoneLink.id = 'phoneLink'
+      phoneLink.href = '#roomFooter'
+      phoneLink.title = 'Đã kết nối điện thoại'
+      phoneLink.setAttribute('aria-label', phoneLink.title)
+      phoneLink.hidden = true
+      phoneLink.innerHTML = '<svg width="16" height="18" viewBox="0 0 16 20" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="1" width="10" height="18" rx="2"/><path d="M6 16h4"/></svg>'
+      phoneLink.onclick = e => { e.preventDefault(); footer.scrollIntoView() }
+      $('main').append(phoneLink)
       $('#code').required = false
       $('#code').hidden = true
       $('#join').textContent = 'Ghép điện thoại'
@@ -66,6 +83,7 @@ function createRoomPort(phone) {
     clearTimeout(expiresTimer)
     code = null
     online = paired = false
+    if (!phone) $('#phoneLink').hidden = true
     sessionStorage.removeItem(storage)
     $('#requests').replaceChildren()
     $('#pair').hidden = false
@@ -103,6 +121,7 @@ function createRoomPort(phone) {
     sdk.set(path('state'), JSON.stringify(data)).catch(() => status('Không đồng bộ được phòng. Hãy kiểm tra mạng.'))
   }
   function showHost() {
+    $('#phoneLink').hidden = !paired
     status(paired ? 'Đã kết nối điện thoại' : 'Mã phòng • Nhập trên điện thoại')
     if (!paired) {
       const out = document.createElement('output')
