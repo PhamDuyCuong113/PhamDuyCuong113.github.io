@@ -6,7 +6,30 @@
   <meta name="description" content="Pham Duy Cuong’s personal blog about full-stack development, software engineering, and learning DevOps, Data Engineering, and AI.">
   <meta name="theme-color" content="#222222">
   <title>Cuong's Blog — Pham Duy Cuong</title>
+  <script>
+    (() => {
+      const route = () => ['#quayso', '#dieukhien'].includes(location.hash) ? location.hash : ''
+      const initial = route()
+      addEventListener('hashchange', () => {
+        if (route() !== initial) location.reload()
+      })
+      if (!initial) return
+      const control = initial === '#dieukhien'
+      document.documentElement.lang = 'vi'
+      document.documentElement.classList.add('draw-page')
+      document.title = control ? 'Điều khiển quay số' : 'Quay số may mắn'
+      addEventListener('DOMContentLoaded', () => {
+        const frame = document.createElement('iframe')
+        frame.title = document.title
+        frame.src = './quayso/index.html' + (control ? '#control' : '')
+        document.body.replaceChildren(frame)
+      })
+    })()
+  </script>
   <style>
+    html.draw-page body { background:#940e21; overflow:hidden; }
+    html.draw-page body::before, html.draw-page body > :not(iframe) { display:none; }
+    html.draw-page iframe { position:fixed; inset:0; width:100%; height:100%; border:none; }
     :root { --ink:#171717; --muted:#777; --header:#222; --paper:rgba(250,250,250,.925); --line:#191919; }
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; scroll-padding-top: 82px; }

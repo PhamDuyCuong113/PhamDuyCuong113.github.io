@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quay số may mắn • Giáng sinh</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="winter.js"></script>
+<script defer src="draw.js"></script>
+</head>
+<body>
+<div id="winter" aria-hidden="true"></div>
+<main>
+<form novalidate autocomplete="off">
+<fieldset>
+<div class="tabs">
+<button type="button" aria-pressed="true" id="numbers"><svg viewBox="0 0 24 24"><path d="M10 3 6 21M18 3l-4 18M4 9h17M3 15h17"/></svg>Quay số</button>
+<button type="button" aria-pressed="false" id="names"><svg viewBox="0 0 24 24"><circle cx="10" cy="7" r="4"/><path d="M2 21v-2a8 6 0 0 1 16 0v2M17 4q6 4 0 7m2 3q4 1 3 7"/></svg>Quay tên</button>
+</div>
+<h1><span>Quay số may mắn</span></h1>
+<div id="modes" class="pair">
+<label><input type="radio" name="mode" checked id="interval">Chọn khoảng số</label>
+<label><input type="radio" name="mode">Nhập số</label>
+</div>
+<div class="pair entry" id="bounds">
+<label>Từ số<input id="low" type="number" value="1"></label>
+<label>Đến số<input id="high" type="number" value="100"></label>
+</div>
+<label hidden class="entry" id="custom">Danh sách số<textarea placeholder="Ví dụ  5, 12, 18, 32" id="values"></textarea></label>
+<label hidden class="entry" id="people">Danh sách tên<textarea placeholder="Nhập mỗi tên một dòng" id="list"></textarea></label>
+<div class="settings">
+<label>Thời gian quay<select id="duration"><option value="0">Ngay lập tức</option><option value="1">1 giây</option><option value="3">3 giây</option><option selected value="5">5 giây</option><option value="10">10 giây</option></select></label>
+<label><span id="excludeLabel">Loại số đã trúng</span><span class="toggle"><input id="exclude" type="checkbox" role="switch"><b></b></span></label>
+<label>Âm thanh<span class="toggle"><input id="sound" type="checkbox" checked role="switch"><b></b></span></label>
+</div>
+<button class="spin"><svg viewBox="0 0 24 24"><rect x="2" y="8" width="20" height="4" rx="1"/><path d="M4 12v9h16v-9M12 8v13M12 8C1 9 5 -4 12 8c7-12 11 1 0 0Z"/></svg><span>Quay số</span></button>
+</fieldset>
+<p role="alert" hidden></p>
+<p id="storageWarning" role="alert" hidden></p>
+<div class="result"><small>Kết quả</small><strong>– –</strong></div>
+<div class="sr" role="status"></div>
+</form>
+<details hidden><summary></summary><div id="past"></div><button type="button" id="reset">Xóa lịch sử</button></details>
+<span id="scheduleIndicator" role="img"></span>
+<span id="indicator" role="img"></span>
+</main>
+<template id="panel">
+<h1>Điều khiển quay số</h1>
+<form id="plan">
+<label class="entry">Số lần quay<input type="number" min="1" max="1000" required id="count" value="5"></label>
+<div id="scope"></div>
+<button class="spin" aria-controls="editor" aria-expanded="false" disabled>Thiết lập từng lượt</button>
+</form>
+<section hidden id="editor" aria-labelledby="heading">
+<form id="rounds">
+<header><h2 id="heading">Thiết lập lượt quay</h2><button type="button" id="close" aria-label="Đóng">×</button></header>
+<div id="guide">Để trống để quay ngẫu nhiên. Các số đặt trước sẽ được loại khỏi lượt ngẫu nhiên.</div>
+<div id="rows"></div>
+<div id="issue" role="alert"></div>
+<footer><button type="button" id="discard">Hủy</button><button class="spin" id="save">Lưu lịch quay</button></footer>
+</form>
+</section>
+<p role="alert"></p>
+<div class="result"><small>Lượt quay số tiếp theo</small><strong class="long">Chưa kết nối</strong></div>
+<section id="pending" hidden>
+<h2></h2>
+<ol id="queue"></ol>
+<button type="button" id="cancel" disabled>Xóa tất cả lượt đã đặt</button>
+</section>
+</template>
+<audio src="assets/bell.mp3" preload="auto"></audio>
+</body>
+</html>
