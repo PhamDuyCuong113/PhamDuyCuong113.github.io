@@ -120,21 +120,20 @@ h1{margin:12px 0}
 #discard{width:30%;height:46px}
 #save{height:46px;font-size:16px;width:65%}
 #pairing{text-align:center;margin-top:15px;font-size:14px}
-#pair,#requests div{display:flex;align-items:center;justify-content:center;gap:9px;flex-wrap:wrap}
+#pair{display:flex;align-items:center;justify-content:center;gap:9px;flex-wrap:wrap}
 #pairing button{color:#146448;font-size:14px;padding:8px 10px}
-#pairing #code{width:155px;height:42px;border:1px solid #dacbb9;border-radius:12px;text-align:center;background:white}
-#code:not(:placeholder-shown){font-size:19px;letter-spacing:3px}
 #roomStatus{line-height:1.6;overflow-wrap:anywhere}
-#roomStatus output{display:block;letter-spacing:5px;font-size:24px;color:#b01428;font-weight:800}
 #pairing #leave{margin:auto;color:#ba1d30}
-#pairing #join,#requests button:first-of-type{border-radius:24px;background:#e6f1e9;padding:10px 17px}
+#pairing #join{border-radius:24px;background:#e6f1e9;padding:10px 17px}
 #remoteDraw{margin-top:16px;text-align:center}
 #trigger{background:#106449;box-shadow:0 3px #083e2d;font-size:16px;height:46px}
 #remoteResult{margin-top:12px;color:#126346}
-#pairing:has(#code:not([hidden])){margin-bottom:18px}
 
 body.drawHost{display:block;padding:0}
 #drawScreen{display:grid;place-items:center;min-height:100vh;min-height:100dvh;padding:clamp(12px,calc(20vh - 128px),25px) 12px}
 #roomFooter{position:relative;padding:16px 12px max(24px,env(safe-area-inset-bottom))}
 #roomFooter #pairing{width:min(536px,100%);margin:auto;padding:16px;background:#fffdf7;border:1px solid #eec982;border-radius:20px;box-shadow:0 6px 22px #48001c26}
 #phoneLink{position:absolute;right:12px;bottom:9px;color:#116548;padding:5px;display:flex}
+#qr{display:block;width:min(246px,100%);height:auto;margin:12px auto;border:1px solid #ead6b3;border-radius:12px}
+#invitation{font-size:13px;line-height:1.6;color:#4f605c}
+#pairing + #remoteDraw{margin-bottom:14px}

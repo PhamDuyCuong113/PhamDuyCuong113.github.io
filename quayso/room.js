@@ -1,7 +1,7 @@
 // The draw page owns the schedule. Firebase relays state and one command at a time.
 function createRoomPort(phone) {
   const local = new BroadcastChannel('draw:' + location.pathname)
-  const storage = 'quayso-room:' + (phone ? 'phone' : 'host')
+  const storage = 'quayso-qr:' + (phone ? 'phone' : 'host')
   let sdk, db, uid, code, state, online, paired, expiresTimer, latestCommand
   let stop = []
   const port = {
@@ -18,8 +18,10 @@ function createRoomPort(phone) {
   local.onmessage = event => { if (!port.remote) port.onmessage(event) }
   const deliver = data => port.onmessage({data})
   const status = text => { $('#roomStatus').textContent = text }
-  const path = key => sdk.ref(db, 'rooms/' + code + (key ? '/' + key : ''))
-  const digits = n => String(crypto.getRandomValues(new Uint32Array(1))[0] % (9 * 10**(n-1)) + 10**(n-1))
+  const path = key => sdk.ref(db, 'qrRooms/' + code + (key ? '/' + key : ''))
+  let qrTimer, connected = false, qrReady = false
+  const newCode = () => Array.from(crypto.getRandomValues(new Uint8Array(16)),
+    byte => byte.toString(16).padStart(2,'0')).join('')
   const emulator = ['127.0.0.1','localhost'].includes(location.hostname) && location.port === '18547'
 
   function mount() {
@@ -51,14 +53,16 @@ function createRoomPort(phone) {
       phoneLink.innerHTML = '<svg width="16" height="18" viewBox="0 0 16 20" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="1" width="10" height="18" rx="2"/><path d="M6 16h4"/></svg>'
       phoneLink.onclick = e => { e.preventDefault(); footer.scrollIntoView() }
       $('main').append(phoneLink)
-      $('#code').required = false
-      $('#code').hidden = true
-      $('#join').textContent = 'Ghép điện thoại'
     }
-    $('#pair').onsubmit = e => {e.preventDefault(); start($('#code').value, false)}
+    $('#pair').hidden = phone
+    $('#pair').onsubmit = e => {e.preventDefault(); start('', false)}
     $('#leave').onclick = leave
+    const invitation = phone && sessionStorage.getItem('quayso-invite')
     const saved = sessionStorage.getItem(storage)
-    if (saved) start(saved, true)
+    if (invitation) {
+      sessionStorage.removeItem('quayso-invite')
+      start(invitation, invitation === saved)
+    } else if (saved) start(saved, true)
   }
 
   async function init() {
@@ -85,8 +89,10 @@ function createRoomPort(phone) {
     online = paired = false
     if (!phone) $('#phoneLink').hidden = true
     sessionStorage.removeItem(storage)
-    $('#requests').replaceChildren()
-    $('#pair').hidden = false
+    clearTimeout(qrTimer)
+    connected = qrReady = false
+    $('#invitation').hidden = true
+    $('#pair').hidden = phone
     $('#join').disabled = false
     $('#leave').hidden = true
     if (phone) {
@@ -102,8 +108,7 @@ function createRoomPort(phone) {
     if (!code) return
     try {
       if (!phone) await sdk.remove(path())
-      else if (paired) await sdk.remove(path('guest'))
-      else await sdk.remove(path('requests/'+uid))
+      else if (paired) await sdk.set(path('guest'),false)
     } catch { /* The host may already have closed the room. */ }
     reset('Đã ngắt kết nối.')
   }
@@ -122,41 +127,37 @@ function createRoomPort(phone) {
   }
   function showHost() {
     $('#phoneLink').hidden = !paired
-    status(paired ? 'Đã kết nối điện thoại' : 'Mã phòng • Nhập trên điện thoại')
-    if (!paired) {
-      const out = document.createElement('output')
-      out.textContent = code
-      $('#roomStatus').append(out)
-    }
+    $('#invitation').hidden = paired || !connected || !qrReady
+    $('#leave').textContent = paired ? 'Ngắt kết nối' : 'Hủy ghép nối'
+    status(!connected ? 'Đang kết nối…' : paired ? 'Đã kết nối điện thoại' : 'Quét mã QR bằng camera điện thoại')
   }
-  function host() {
+  async function host() {
+    const current = code
+    const room = (await sdk.get(path())).val()
+    if (code !== current) return
+    if (!room || room.expires <= Date.now() || room.guest === false) return reset('Phòng đã đóng.')
+    expiresTimer = setTimeout(leave, room.expires-Date.now())
+    sessionStorage.setItem(storage,code)
     watch('guest', guest => {
+      if (guest === false) { leave(); return }
       paired = !!guest
       showHost()
       if (paired) {
-        $('#requests').replaceChildren()
+        clearTimeout(qrTimer)
         publish()
       }
     })
-    watch('requests', requests => {
-      $('#requests').replaceChildren()
-      if (paired) return
-      for (const [id, pin] of Object.entries(requests || {})) {
-        const row = document.createElement('div')
-        const accept = document.createElement('button')
-        const deny = document.createElement('button')
-        accept.textContent = 'Cho phép'
-        deny.textContent = 'Từ chối'
-        accept.onclick = () => {
-          accept.disabled = true
-          sdk.update(path(),{guest:id,requests:null,command:null,state:null})
-            .catch(() => status('Không thể ghép thiết bị. Hãy thử lại.'))
-        }
-        deny.onclick = () => sdk.remove(path('requests/'+id))
-        row.append('Mã xác nhận ' + pin, accept, deny)
-        $('#requests').append(row)
-      }
-    })
+    if (!room.guest) {
+      const remaining = room.created + 120000 - Date.now()
+      if (remaining <= 0) return leave()
+      qrTimer = setTimeout(() => { if (current === code && !paired) leave() },remaining)
+      const {drawQR} = await import('./qr.js')
+      if (current !== code) return
+      const link = new URL('../',location.href)
+      link.hash = 'dieukhien/' + current
+      await drawQR($('#qr'),link.href)
+      qrReady = true
+    }
     watch('command', async raw => {
       if (!raw || raw === latestCommand) return
       latestCommand = raw
@@ -172,13 +173,8 @@ function createRoomPort(phone) {
   async function controller(resume) {
     port.remote = true
     deliver({type:'reset'})
-    if (!resume) {
-      const pin = digits(4)
-      await sdk.set(path('requests/'+uid),pin)
-      const timer = setTimeout(() => { if (!paired) leave() }, 120000)
-      stop.push(() => clearTimeout(timer))
-      status('Đối chiếu mã ' + pin + ' rồi bấm Cho phép trên máy tính.')
-    }
+    // The database atomically accepts only the first authenticated scanner.
+    if (!resume) await sdk.set(path('guest'), uid)
     watch('guest', guest => {
       if (guest !== uid || paired) return
       paired = true
@@ -187,13 +183,13 @@ function createRoomPort(phone) {
         if (!raw) return
         state = JSON.parse(raw)
         if (!online) return
-        status('Đã kết nối phòng ' + code)
+        status('Đã kết nối máy tính')
         renderState()
       })
       watch('online', value => {
         online = !!value
         if (online && state) {
-          status('Đã kết nối phòng ' + code)
+          status('Đã kết nối máy tính')
           renderState()
         } else if (!online) {
           status('Máy tính đang ngoại tuyến.')
@@ -227,27 +223,18 @@ function createRoomPort(phone) {
       if (!uid) await init()
       code = input
       if (!phone && !resume) {
-        let created = false
-        for (let i=0; i<4 && !created; i++) {
-          code = digits(6)
-          try {
-            await sdk.set(path(),{owner:uid,expires:Date.now()+8*3600000})
-            created = true
-          } catch (e) { if (i===3 || e.code !== 'PERMISSION_DENIED') throw e }
-        }
+        code = newCode()
+        await sdk.set(path(), {owner:uid, created:{'.sv':'timestamp'},expires:Date.now()+8*3600000})
       }
       $('#pair').hidden = true
       $('#leave').hidden = false
       if (phone) await controller(resume)
-      else {
-        const expires = (await sdk.get(path('expires'))).val()
-        if (!expires || expires <= Date.now()) throw Error('expired')
-        expiresTimer = setTimeout(leave,expires-Date.now())
-        sessionStorage.setItem(storage,code)
-        host()
-      }
+      else await host()
+      if (!code) return
       stop.push(sdk.onValue(sdk.ref(db,'.info/connected'), async snap => {
-        if (!snap.val()) {
+        connected = snap.val() === true
+        if (!connected) {
+          $('#invitation').hidden = true
           status('Đang kết nối lại…')
           if (phone) {
             online = false
@@ -260,11 +247,12 @@ function createRoomPort(phone) {
             await sdk.onDisconnect(presence).remove()
             await sdk.set(presence,true)
             showHost()
+            if (!resume && !paired) $('#roomFooter').scrollIntoView({block:'end'})
           } catch { reset('Phòng đã hết hạn.') }
         } else if (paired) {
           try {
             online = (await sdk.get(path('online'))).val()
-            if (state && online) { status('Đã kết nối phòng '+code); renderState() }
+            if (state && online) { status('Đã kết nối máy tính'); renderState() }
           } catch { reset('Phòng đã đóng.') }
         }
       }))
@@ -274,7 +262,7 @@ function createRoomPort(phone) {
         return
       }
       reset(e.message.startsWith('Firebase chưa') ? e.message : phone ?
-        'Không vào được phòng. Kiểm tra mã và kết nối mạng.' : 'Không mở được phòng. Hãy thử lại.')
+        'Mã QR đã dùng, hết hạn hoặc máy tính chưa kết nối. Hãy tạo mã mới.' : 'Không mở được phòng. Hãy thử lại.')
     }
   }
   return port

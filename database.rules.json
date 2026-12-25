@@ -28,6 +28,34 @@
           ".read": "auth != null && data.parent().child('guest').val() === auth.uid && data.parent().child('expires').val() > now"
         }
       }
+    },
+    "qrRooms": {
+      "$room": {
+        ".read": "auth != null && data.child('owner').val() === auth.uid",
+        ".write": "auth != null && $room.matches(/^[a-f0-9]{32}$/) && ((!data.exists() && newData.child('owner').val() === auth.uid && newData.child('created').val() === now && !newData.hasChild('guest')) || (data.child('owner').val() === auth.uid && (!newData.exists() || data.child('expires').val() > now)))",
+        ".validate": "newData.hasChildren(['owner','expires','created']) && newData.child('owner').isString() && (!data.exists() || newData.child('owner').val() === data.child('owner').val())",
+        "created": {
+          ".validate": "newData.isNumber() && (!data.exists() || data.val() === newData.val())"
+        },
+        "expires": {
+          ".validate": "newData.isNumber() && newData.val() <= now + 43200000"
+        },
+        "guest": {
+          ".read": "auth != null && data.val() === auth.uid && data.parent().child('expires').val() > now",
+          ".write": "auth != null && ((!data.exists() && newData.val() === auth.uid && data.parent().child('online').val() === true && data.parent().child('created').val() + 120000 > now && data.parent().child('expires').val() > now) || (data.val() === auth.uid && newData.val() === false))"
+        },
+        "state": {
+          ".read": "auth != null && data.parent().child('guest').val() === auth.uid && data.parent().child('expires').val() > now",
+          ".validate": "newData.isString() && newData.val().length < 200000"
+        },
+        "online": {
+          ".read": "auth != null && data.parent().child('guest').val() === auth.uid && data.parent().child('expires').val() > now"
+        },
+        "command": {
+          ".write": "auth != null && data.parent().child('guest').val() === auth.uid && data.parent().child('expires').val() > now && data.parent().child('online').val() === true && !data.exists() && newData.exists()",
+          ".validate": "newData.isString() && newData.val().length < 30000"
+        }
+      }
     }
   }
 }

@@ -8,6 +8,11 @@
   <title>Cuong's Blog — Pham Duy Cuong</title>
   <script>
     (() => {
+      const invitation = location.hash.match(/^#dieukhien\/([a-f0-9]{32})$/)
+      if (invitation) {
+        sessionStorage.setItem('quayso-invite', invitation[1])
+        history.replaceState(null, '', '#dieukhien')
+      }
       const route = () => ['#quayso', '#dieukhien'].includes(location.hash) ? location.hash : ''
       const initial = route()
       addEventListener('hashchange', () => {

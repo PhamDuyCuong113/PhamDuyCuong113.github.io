@@ -72,12 +72,12 @@
 </template>
 <template id="roomUI">
 <section id="pairing">
-<form id="pair">
-<input id="code" type="text" required maxlength="6" pattern="[0-9]{6}" inputmode="numeric" autocomplete="off" placeholder="Mã phòng 6 số" aria-label="Mã phòng">
-<button id="join">Kết nối</button>
-</form>
+<form id="pair"><button id="join">Ghép điện thoại bằng QR</button></form>
 <div id="roomStatus" role="status"></div>
-<div id="requests"></div>
+<div id="invitation" hidden>
+<canvas id="qr" aria-label="Mã QR kết nối điện thoại"></canvas>
+<div>Điện thoại quét đầu tiên sẽ có quyền điều khiển.<br>Mã dùng một lần, có hiệu lực 2 phút.</div>
+</div>
 <button id="leave" hidden>Ngắt kết nối</button>
 </section>
 </template>
