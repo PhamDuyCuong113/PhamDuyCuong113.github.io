@@ -3,16 +3,25 @@
 *{box-sizing:border-box}body{margin:0;background:#f8f8f4;color:#202824;font:15px/1.5 "Segoe UI",Arial,sans-serif}header{background:#fff;border-bottom:1px solid #e6e7e0}.wrap{width:min(1136px,93%);margin:auto}.flex,nav,.bar,.tabs,.who,.task,.line{display:flex;align-items:center;gap:12px}.bar,.line{justify-content:space-between}.bar{min-height:78px}.logo{font-size:23px;font-weight:800;letter-spacing:-1px;gap:9px}.logo svg{width:38px}button,input,textarea,select{font:inherit;color:inherit;border:1px solid #dedfd9;border-radius:11px;background:white;padding:9px 14px;max-width:100%}button,select,input[type=checkbox]{cursor:pointer}button{font-size:14px;font-weight:600}button:hover{background:#f1f3ed}button:disabled{cursor:default;opacity:.52}nav button{border:0;color:#626862;padding:10px 15px}nav .on,button.dark,.dark:hover{background:#203f35;color:white}svg{vertical-align:middle}#sync{display:flex;gap:8px;align-items:center}#dot{width:8px;height:8px;background:#dd932f;border-radius:100%}main{padding:32px 0 55px}.kicker{font-weight:700;font-size:12px;color:#60756a;text-transform:uppercase;letter-spacing:1.7px}h1,h2,h3,p{margin:0}h1{font-size:clamp(29px,3vw,38px);letter-spacing:-1.4px;line-height:1.3;margin:5px 0}h2{font-size:21px;letter-spacing:-.55px}p,small,.muted{color:#67706b}small{font-size:13px}.tabs{padding:4px;border-radius:14px;background:#e9ebe5;gap:3px}.tabs button{background:transparent;border:0;padding:8px 15px}.tabs .on{background:white;box-shadow:0 2px 4px #253a2814}.pair{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin:22px 0}.card{background:white;border:1px solid #e4e6df;border-radius:21px;overflow:hidden;box-shadow:0 3px 6px #22392d04;min-width:0}.pad{padding:22px 25px}.person{--soft:#ffebdd;--accent:#b84d25;--track:#f4cfba}.p1{--soft:#e1edff;--accent:#325eaf;--track:#c5d9f4}.profile{background:var(--soft);padding:20px 24px;position:relative}.profile h2{font-size:25px}.profile p{color:var(--accent);font-size:14px;font-weight:600}.face{width:76px;height:76px}.ring{width:86px;height:86px;background:conic-gradient(var(--accent) var(--value),var(--track) 0);border-radius:100%;padding:7px;flex-shrink:0}.ring div{height:100%;border-radius:100%;background:var(--soft);display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:23px;font-weight:750;line-height:1.2}.ring small{font-size:11px;font-weight:500;color:#434b46}.badge{display:inline-block;border-radius:20px;font-size:12px;font-weight:650;padding:3px 10px;background:var(--soft,#eaf2ea);color:var(--accent,#275442)}.task{padding:12px 0;border-bottom:1px solid #eff0ec;cursor:pointer}.task:last-child{border:0}.task span{flex:1;font-weight:500}.task input,.check{appearance:none;margin:0;padding:0;background:white;border:1.6px solid #cdd3cc;border-radius:6px;width:21px;height:21px;flex-shrink:0}.task input:checked,.check:checked{background:var(--accent,#254c40);border-color:transparent}.task input:checked:before,.check:checked:before{display:block;content:'✓';color:white;line-height:18px;text-align:center;font-weight:bold}.task input:disabled{cursor:default}.task:has(:disabled){cursor:default}.task input:checked+span{color:#65756a;text-decoration:line-through}.tasks{padding:16px 24px 8px}.tasks>.line{margin-bottom:3px}.foot{margin:0 24px;padding:14px 0 18px;border-top:1px solid #ecede9}.foot button{color:var(--accent);padding:7px 12px}.note{word-break:break-word;white-space:pre-wrap;font-size:14px;margin:0 24px 16px;padding:12px;background:var(--soft);border-radius:12px}.week{display:grid;grid-template-columns:105px repeat(7,1fr);gap:7px;margin-top:15px;align-items:center;text-align:center}.week button{padding:8px 0;border:1px solid transparent;background:#f6f7f4;font-size:13px}.week .selected{border-color:#254c40}.week .filled{background:var(--soft);color:var(--accent)}.week strong{text-align:left}.week .day{background:white;color:#68746b}.week .day.selected{background:#254c40;color:#fff}.week .day small{color:inherit}.week .day b{margin-left:6px}.date{display:flex;gap:6px;margin-top:12px;align-items:center}.date button{padding:5px 11px}.date input{padding:5px 8px;font-size:14px}.intro{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}.score{display:grid;grid-template-columns:1.2fr 1fr 1fr;padding:14px 0;gap:10px;border-bottom:1px solid #eee}.meter{height:7px;border-radius:9px;background:#eee;margin-top:8px}.meter div{background:var(--accent);border-radius:9px;height:100%}article{margin-top:20px}article p,.pad h2+p,dialog p{margin:8px 0}.space{margin-top:18px}.stack{display:grid;gap:12px}.stack label{display:grid;gap:5px}dialog{width:min(465px,94%);border:0;border-radius:20px;padding:25px;color:inherit}dialog::backdrop{background:#0f281f69}textarea{width:100%;resize:vertical}a{color:#275d4e}#err{color:#ab391c;font-size:14px}.wide{width:100%}#msg{color:#a03c1f;margin-top:10px}footer{margin-top:24px;text-align:center;font-size:13px;color:#727b75}.edit{font-size:13px}.subtle{color:#5b675e;font-size:13px}button:focus-visible{outline:3px solid #56977e}
 @media(max-width:900px){.bar{flex-wrap:wrap;padding:12px 0}nav{order:3;width:100%;justify-content:center;gap:2px}nav button{flex:1;padding:9px 4px}.profile{padding:15px}.face{width:55px;height:55px}.ring{width:72px;height:72px}.tasks{padding:15px 16px 8px}.foot{margin:0 16px}.who{gap:8px}}
 @media(max-width:740px){.pair{grid-template-columns:1fr;gap:15px;margin:16px 0}.logo{font-size:20px}.logo svg{width:32px}main{padding-top:22px}.pad{padding:17px 14px}.week{grid-template-columns:56px repeat(7,1fr);gap:3px}.week button,.week small,.week strong{font-size:11px}.week .day b{display:block;margin:0}.intro{gap:12px}.tabs button{padding:7px 13px}nav button{font-size:12px;white-space:nowrap}.profile h2{font-size:22px}.face{width:62px;height:62px}.line{gap:6px}.date{flex-wrap:wrap}body{font-size:14px}.task small{font-size:12px}.score{font-size:13px}h2{font-size:19px}.foot button{font-size:12px}.week .day{padding:4px 0}.bar{gap:8px}#sync{font-size:12px}}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);padding:18px 0;margin:0 14px;border-bottom:1px solid #ecede9;text-align:center;font-size:13px;color:#626d66}
+.metrics b{display:block;font-size:20px;color:#20362e;font-variant-numeric:tabular-nums}
+.metrics div+div{border-left:1px solid #eceeea}.metrics div:first-child b{color:#b94a1b}
+.pick{display:grid;grid-template-columns:1fr 1fr;gap:12px}.pick button{padding:22px 5px;border-color:transparent;background:var(--soft);color:var(--accent);font-size:20px}.pick button:hover{border-color:var(--accent)}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:18px 0;text-align:center}.cal button{padding:8px 0;background:#f6f7f4;border-color:transparent}.cal button:hover,.cal .selected{border-color:#285647;background:#eaf3ed}.cal span{display:flex;gap:5px;justify-content:center;margin:5px 0 2px}i{display:inline-block;width:9px;height:9px;border-radius:50%;background:#dfe3dc}.peach{background:#e47644}.blue{background:#487acc}#msg{color:#846037}
+@media(max-width:500px){.metrics{margin:0 5px;font-size:11px}.metrics b{font-size:17px}.cal{gap:3px}.cal button{padding:5px 0}.line.space{font-size:13px}}
+
+@media(max-width:740px){.mine{order:-1}}
 </style>
-<header><div class="wrap bar"><div class="logo flex"><svg viewBox="0 0 40 40"><rect width="40" height="40" rx="12" fill="#22493b"/><path fill="#f9c79f" d="M6 11Q14 10 19 15V31Q14 26 6 27Z"/><path fill="#f5f9e1" d="M34 11Q26 10 21 15V31Q26 26 34 27Z"/><circle cx="20" cy="9" r="3" fill="#fff"/></svg>Học đôi</div><nav id="nav"></nav><button id="sync" onclick="settings()"><span id="dot"></span><span id="status">Kết nối GitHub</span> ⚙</button></div></header>
+<header><div class="wrap bar"><div class="logo flex"><svg viewBox="0 0 40 40"><rect width="40" height="40" rx="12" fill="#22493b"/><path fill="#f9c79f" d="M6 11Q14 10 19 15V31Q14 26 6 27Z"/><path fill="#f5f9e1" d="M34 11Q26 10 21 15V31Q26 26 34 27Z"/><circle cx="20" cy="9" r="3" fill="#fff"/></svg>Học đôi</div><nav id="nav"></nav><button id="sync" onclick="settings()"><span id="dot"></span><span id="status">Đang kết nối</span> ⚙</button></div></header>
 <main class="wrap"><div class="intro"><div><div class="kicker">IELTS 7.0 &nbsp; / &nbsp; Vy & Cường</div><h1 id="title"></h1><div id="subtitle"></div></div><div><small id="identity">Bạn đang dùng hồ sơ</small><div class="tabs" id="tabs"></div></div></div><div id="msg" role="status"></div><div id="app"></div><footer>Học đôi · IELTS 7.0 · 90 phút mỗi ngày · 6 ngày mỗi tuần</footer></main>
 <dialog id="modal"><form id="form"><div class="line"><h2 id="heading"></h2><button type="button" onclick="modal.close()" aria-label="Đóng">✕</button></div><div class="stack space" id="fields"></div><p id="err" role="alert"></p><button class="wide dark" id="save">Lưu</button></form></dialog>
+<script src="../quayso/firebase-config.js"></script>
 <script>
 const $=s=>document.getElementById(s),modal=$('modal'),names=['Vy','Cường'],goals=['7.0','7.0'],files=['vy','cuong'],titles=['Hôm nay','Điểm đầu vào','Sổ lỗi','Lộ trình'],esc=x=>String(x).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const iso=d=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-'),today=()=>iso(new Date()),date=s=>new Date(s+'T12:00:00'),add=(s,n)=>{let d=date(s);d.setDate(d.getDate()+n);return iso(d)},fmt=s=>s.split('-').reverse().slice(0,2).join('/');
-let lastToday=today(),day=today(),tab=0,me=0,repo='',token='',sha='',busy=false,dirty=false,conflict=false,scope='local',data,online=false;
+let lastToday=today(),day=today(),tab=0,me=0,data;
 const blank=()=>({days:{},scores:[null,null],errors:[]}),read=(k,f)=>{try{return JSON.parse(localStorage.getItem('hocdoi2:'+k))??f}catch{return f}},write=(k,v)=>{try{localStorage.setItem('hocdoi2:'+k,JSON.stringify(v))}catch{$('msg').textContent='Trình duyệt không lưu được. Hãy tải bản sao JSON.'}};
-data=read(scope,[blank(),blank()]);me=read('me',0);repo='PhamDuyCuong113/hoc-doi-data';
+
 function face(i){return `<svg class="face" viewBox="0 0 84 84" aria-hidden="true"><defs><clipPath id="clip${i}"><circle cx="42" cy="42" r="42"/></clipPath></defs><g clip-path="url(#clip${i})"><rect width="84" height="84" fill="${i?'#b5d4ff':'#ffc8aa'}"/><path d="M10 87Q14 63 42 63T74 87" fill="${i?'#3758a7':'#df633c'}"/><path d="M35 56V68Q42 77 49 68V56" fill="#e9a275"/>${i?'':'<path d="M12 64Q10 9 36 9Q71 2 72 66Q65 74 55 69L26 71Z" fill="#402b2a"/>'}<path d="M21 36Q22 14 42 14T63 36V46Q61 63 42 65Q22 62 21 46Z" fill="#ffce9f"/><g fill="#352928"><path d="${i?'M19 43Q8 28 19 18Q14 9 32 10Q48 0 59 13Q78 17 64 44L58 28Q47 35 32 26L24 37Z':'M17 39Q13 10 38 8Q68 6 67 42Q48 36 40 22Q35 35 17 39Z'}"/><ellipse cx="33" cy="42" rx="2" ry="3"/><ellipse cx="51" cy="42" rx="2" ry="3"/></g><path d="M37 52Q42 57 47 52" fill="none" stroke="#9c493d" stroke-width="2" stroke-linecap="round"/>${i?'<g stroke="#292a32" stroke-width="1.6" fill="none"><circle cx="32" cy="42" r="8"/><circle cx="52" cy="42" r="8"/><path d="M40 42H44"/></g>':'<path d="M28 48h4m20 0h4" stroke="#ff9077" stroke-width="4" stroke-linecap="round"/><path d="M21 24l6-6" stroke="#ffbe42" stroke-width="4" stroke-linecap="round"/>'}</g></svg>`}
 const tasks=[['Ôn câu điều ước với wish','Đọc và phân biệt False / Not Given','Viết đoạn văn nêu quan điểm'],['Ôn câu đơn, câu ghép và câu phức','Nghe và chép lại 5 câu','Kể về thói quen học tập'],['Ôn danh từ đếm được','Đọc và tìm ý chính','Viết đoạn có dẫn chứng'],['Ôn cụm từ thường gặp','Nghe và ghi từ khóa','Nói về ưu điểm của học trực tuyến'],['Ôn các dạng từ','Đọc và trả lời câu hỏi ngắn','Viết mở bài Task 2'],['Ôn từ vựng trong tuần','Nghe và tóm tắt nội dung','Đổi bài và góp ý cho nhau'],['Ôn nhẹ từ đã học','Nghe chủ đề yêu thích','Trò chuyện bằng tiếng Anh']];
 const personal=[['Luyện từ vựng chủ động','Phân biệt False và Not Given','Diễn đạt lại câu bằng tiếng Anh','Mở rộng ý bằng ví dụ'],['Sửa lỗi chia động từ','Phân biệt tính từ và danh từ','Nối câu bằng mệnh đề quan hệ','Sắp xếp ý trong đoạn văn']];
@@ -20,97 +29,142 @@ const dow=()=> (date(day).getDay()+6)%7,entry=(i,d=day)=>data[i].days[d]||{done:
 function render(){
  $('nav').innerHTML=titles.map((t,i)=>`<button class="${tab===i?'on':''}" onclick="tab=${i};render()">${t}</button>`).join('');
  $('tabs').innerHTML=names.map((n,i)=>`<button class="${i===me?'on':''}" onclick="switchUser(${i})">${n}</button>`).join('');
- $('identity').textContent=online?'Hồ sơ đang kết nối':'Bạn đang dùng hồ sơ';
+ $('identity').textContent=pair?'Hồ sơ của bạn':'Bản trên máy';
  $('title').textContent=[day===today()?'Hôm nay học gì?':'Lịch học của hai bạn','Kết quả đầu vào','Sổ tay lỗi sai','Lộ trình 52 tuần'][tab];
  $('subtitle').innerHTML=[`<div class="date"><button onclick="go(add(day,-1))" aria-label="Ngày trước">‹</button><input type="date" value="${day}" onchange="if(this.value)go(this.value)"><button onclick="go(add(day,1))" aria-label="Ngày sau">›</button>${day!==today()?'<button onclick="go(today())">Hôm nay</button>':''}</div>`,'Bài kiểm tra chẩn đoán · Chưa xác định IELTS Overall','Đánh dấu khi đã tự sửa được lỗi trong bài mới.','Vy và Cường cùng hướng tới IELTS 7.0. Các mốc theo quý là gợi ý để theo dõi tiến độ.'][tab];
  $('app').innerHTML=[daily,scores,errors,plan][tab]();
+ if(pair&&!ready&&!read(key,null))$('app').querySelectorAll('input[type=checkbox],.foot button,.dark').forEach(b=>b.disabled=true)
 }
 function go(d){day=d;render()}
-function switchUser(i){if(i===me)return;if(online){settings(i);return}me=i;write('me',me);render()}
+function studied(e){return !!e&&(e.minutes>0||e.done.length>0)}
+function stats(i){
+ const days=data[i].days,now=today(),dates=Object.keys(days).filter(d=>d<=now&&studied(days[d])).sort();
+ let best=0,run=0,last='',minutes=0;
+ for(let d of dates){run=last&&add(last,1)===d?run+1:1;best=Math.max(best,run);minutes+=days[d].minutes;last=d}
+ return {streak:last===now||last===add(now,-1)?run:0,best,total:dates.length,minutes}
+}
+function metrics(i){
+ const s=stats(i),h=Math.floor(s.minutes/60),m=s.minutes%60;
+ return `<div class="metrics"><div><b><svg viewBox="0 0 24 24" width="19" height="21" aria-hidden="true"><path fill="#f17937" d="M13 1C14 7 4 8 4 15a8 8 0 1016 0c0-4-2-7-4-8l-1 4c-2-3 2-6-2-10"/><path fill="#ffd77e" d="M12 12c1 3-4 4-3 7a3.5 3.5 0 007 0c0-3-2-4-4-7"/></svg>${s.streak}</b>Chuỗi ngày</div><div><b>${s.best}</b>Kỷ lục</div><div><b>${s.total}</b>Ngày đã học</div><div><b>${h?h+'h ':''}${m||!h?m+'p':''}</b>Thời gian</div></div>`
+}
+function monthGrid(){
+ const first=day.slice(0,8)+'01',d=date(first),end=iso(new Date(d.getFullYear(),d.getMonth()+1,0,12)),count=date(end).getDate();
+ let together=0,html='';
+ for(let j=0;j<count;j++){let dt=add(first,j),a=studied(entry(0,dt)),b=studied(entry(1,dt));if(a&&b)together++;
+ html+=`<button class="${dt===day?'selected':''}" onclick="go('${dt}');window.scrollTo({top:0,behavior:'smooth'})" aria-label="${fmt(dt)} ${a?'Vy':''} ${b?'Cường':''}" style="${j?'':'grid-column-start:'+((d.getDay()+6)%7+1)}">${j+1}<span><i class="${a?'peach':''}"></i><i class="${b?'blue':''}"></i></span></button>`}
+ return `<section class="card pad space"><div class="line"><h2>Tháng ${d.getMonth()+1}/${d.getFullYear()}</h2><div class="flex"><button onclick="go(add('${first}',-1))" aria-label="Tháng trước">‹</button><button onclick="go(add('${end}',1))" aria-label="Tháng sau">›</button></div></div><div class="line space"><span class="flex"><span><i class="peach"></i> Vy</span><span><i class="blue"></i> Cường</span></span><strong>${together} ngày cùng học</strong></div><div class="cal">${['T2','T3','T4','T5','T6','T7','CN'].map(x=>'<small>'+x+'</small>').join('')}${html}</div><p class="subtle">Tích một bài hoặc ghi ít nhất 1 phút để tính ngày học. Chuỗi gồm các ngày liên tiếp, kể cả Chủ nhật. Nếu hôm nay chưa học, bạn còn đến hết ngày để nối dài chuỗi.</p></section>`
+}
+
 function daily(){let start=add(day,-dow()),dates=Array.from({length:7},(_,i)=>add(start,i));
 return `<div class="pair">${names.map((n,i)=>{
  let e=entry(i),items=[...tasks[dow()],personal[i][Math.floor(date(day)/86400000)%4]],future=day>today();
- return `<div class="card person p${i}"><div class="line profile"><div class="who">${face(i)}<div><h2>${n}</h2><p>IELTS ${goals[i]}</p></div></div><div class="ring" style="--value:${Math.min(100,e.minutes/90*100)}%"><div>${e.minutes}<small>/ 90 phút</small></div></div></div><div class="tasks"><div class="line"><strong>${dow()===6?'Ôn tùy chọn':'Bài học trong ngày'}</strong><span class="badge">${e.done.length}/4 bài</span></div>
+ return `<div class="card person p${i} ${i===me?'mine':''}"><div class="line profile"><div class="who">${face(i)}<div><h2>${n}</h2><p>IELTS ${goals[i]}</p></div></div><div class="ring" style="--value:${Math.min(100,e.minutes/90*100)}%"><div>${e.minutes}<small>/ 90 phút</small></div></div></div>${metrics(i)}<div class="tasks"><div class="line"><strong>${dow()===6?'Ôn tùy chọn':'Bài học trong ngày'}</strong><span class="badge">${e.done.length}/4 bài</span></div>
  ${items.map((t,k)=>`<label class="task"><input type="checkbox" ${permitted(i)?'':'disabled'} ${e.done.includes(k)?'checked':''} onchange="toggleTask(${k})"><span>${t}${k===3?' <small class="badge">Riêng</small>':''}</span><small>${[15,20,30,25][k]} phút</small></label>`).join('')}</div>
  <div class="line foot"><small>${e.at?'Cập nhật '+new Date(e.at).toLocaleString('vi-VN',{hour:'2-digit',minute:'2-digit',day:'2-digit',month:'2-digit'}):future?'Chưa đến ngày học':'Chưa ghi nhận hoạt động'}</small>${permitted(i)?'<button onclick="logDay()">＋ Ghi giờ học</button>':i!==me?'<span class="badge">Chỉ xem</span>':''}</div>${e.note?`<div class="note">${esc(e.note)}</div>`:''}</div>`}).join('')}</div>
- <div class="card pad"><div class="line"><h2>Nhịp học trong tuần</h2><small>${fmt(start)} – ${fmt(dates[6])}</small></div><div class="week"><small>Phút học</small>${dates.map((d,j)=>`<button class="day ${d===day?'selected':''}" onclick="go('${d}')">${j===6?'CN':'T'+(j+2)}<b>${d.slice(-2)}</b></button>`).join('')}${names.map((n,i)=>`<strong>${n}<br><small>${dates.filter(d=>entry(i,d).minutes>=90).length}/6 ngày</small></strong>`+dates.map(d=>{let e=entry(i,d);return `<button class="person p${i} ${e.minutes||e.done.length?'filled':''} ${d===day?'selected':''}" onclick="go('${d}')" title="${e.done.length}/4 bài">${e.minutes|| (e.done.length?'0':'–')}${e.minutes>=90?' ✓':''}</button>`}).join('')).join('')}</div></div><p class="space subtle">Mục tiêu chung của Vy và Cường là IELTS 7.0. Lịch gợi ý lặp theo tuần, Chủ nhật nghỉ hoặc ôn nhẹ. Tích bài và ghi số phút thực học riêng.</p>`}
+ <div class="card pad"><div class="line"><h2>Nhịp học trong tuần</h2><small>${fmt(start)} – ${fmt(dates[6])}</small></div><div class="week"><small>Phút học</small>${dates.map((d,j)=>`<button class="day ${d===day?'selected':''}" onclick="go('${d}')">${j===6?'CN':'T'+(j+2)}<b>${d.slice(-2)}</b></button>`).join('')}${names.map((n,i)=>`<strong>${n}<br><small>${dates.filter(d=>studied(entry(i,d))).length}/6 ngày</small></strong>`+dates.map(d=>{let e=entry(i,d);return `<button class="person p${i} ${e.minutes||e.done.length?'filled':''} ${d===day?'selected':''}" onclick="go('${d}')" title="${e.done.length}/4 bài">${e.minutes|| (e.done.length?'•':'–')}${e.minutes>=90?' ✓':''}</button>`}).join('')).join('')}</div><small style="display:block;margin-top:12px">• Đã làm bài, chưa ghi phút &nbsp; · &nbsp; ✓ Đủ 90 phút</small></div>${monthGrid()}<p class="space subtle">Mục tiêu chung của Vy và Cường là IELTS 7.0. Lịch gợi ý lặp theo tuần, Chủ nhật nghỉ hoặc ôn nhẹ. Tích bài và ghi số phút thực học riêng.</p>`}
 function toggleTask(k){if(!permitted(me))return;let e=entry(me);e.done=e.done.includes(k)?e.done.filter(x=>x!==k):[...e.done,k];saveDay(e)}
-function saveDay(e){e.at=Date.now();data[me].days[day]=e;changed()}
-function logDay(){let e=entry(me);dialog('Buổi học của '+names[me],`<label>Tổng số phút đã học ngày ${fmt(day)}<input id="mins" required type="number" min="0" max="1440" value="${e.minutes}"></label><label>Ghi chú để bạn cùng học xem<textarea id="note" rows="4" maxlength="1500" placeholder="Mình đã luyện gì, còn vướng ở đâu?">${esc(e.note)}</textarea></label>`,()=>{e.minutes=+$('mins').value;e.note=$('note').value.trim();saveDay(e)})}
+function saveDay(e){e.at=Date.now();data[me].days[day]=e;if(pair)queue(day,e);changed()}
+function logDay(){let e=entry(me),loggedDay=day;dialog('Buổi học của '+names[me],`<label>Tổng số phút đã học ngày ${fmt(day)}<input id="mins" required type="number" min="0" max="1440" value="${e.minutes}"></label><label>Ghi chú để bạn cùng học xem<textarea id="note" rows="4" maxlength="1500" placeholder="Mình đã luyện gì, còn vướng ở đâu?">${esc(e.note)}</textarea></label>`,()=>{day=loggedDay;e=entry(me);e.minutes=+$('mins').value;e.note=$('note').value.trim();saveDay(e)})}
 function scores(){
  let a=[[17,8,14,10,...data[0].scores],[18,10,18,10,...data[1].scores]],max=[20,10,20,20,15,15];
  return `<div class="pair">${names.map((n,i)=>`<div class="card person p${i} line profile"><div class="who">${face(i)}<div><h2>${n}</h2><p>${a[i].filter(x=>x!==null).length}/6 phần thi</p></div></div><div><h2>${a[i].reduce((s,x)=>s+x,0)}/${max.reduce((s,x,k)=>s+(a[i][k]===null?0:x),0)}</h2><small>Mục tiêu ${goals[i]}</small></div></div>`).join('')}</div><div class="card pad"><div class="score"><strong>Kỹ năng</strong><strong>Vy</strong><strong>Cường</strong></div>${['Grammar','Vocabulary','Reading','Writing','Listening','Speaking'].map((s,k)=>`<div class="score"><b>${s}</b>${a.map((r,i)=>`<div class="person p${i}">${r[k]===null?'Chưa thi':r[k]+'/'+max[k]}<div class="meter"><div style="width:${100*r[k]/max[k]}%"></div></div></div>`).join('')}</div>`).join('')}<p class="space">Cả hai cùng đạt 3,5/5 ở Writing Task 1 và 6,5/15 ở Task 2. Ưu tiên luyện viết đoạn có luận điểm, giải thích và ví dụ.</p><button class="dark space" onclick="scoreEdit()">Nhập điểm nghe và nói của ${names[me]}</button></div>`
 }
-function scoreEdit(){dialog('Bổ sung điểm · '+names[me],['Listening','Speaking'].map((s,k)=>`<label>${s} / 15<input id="s${k}" type="number" step="0.1" min="0" max="15" placeholder="Chưa thi" value="${data[me].scores[k]??''}"></label>`).join(''),()=>{data[me].scores=[0,1].map(k=>$('s'+k).value===''?null:+$('s'+k).value);changed()})}
+function scoreEdit(){dialog('Bổ sung điểm · '+names[me],['Listening','Speaking'].map((s,k)=>`<label>${s} / 15<input id="s${k}" type="number" step="0.1" min="0" max="15" placeholder="Chưa thi" value="${data[me].scores[k]??''}"></label>`).join(''),()=>{data[me].scores=[0,1].map(k=>$('s'+k).value===''?null:+$('s'+k).value);changed('scores')})}
 const lists=[['Phân biệt False và Not Given','Dùng từ mới trong câu tự viết','Diễn đạt ý thay vì dịch từng từ','Phát triển luận điểm bằng ví dụ'],['G01 · Wish + could','G02 · My hobbies are…','G03 · The quality is improving','G04 · Before going to bed','G05 · Because it is flexible','G06 · Because of its flexibility','G07 · Things that distract me','G08 · Cấu trúc song song','V01 · Every day và everyday','V02 · Flexibility và flexible','V03 · Communication và communicate','V04 · Stay motivated','V05 · Broaden my knowledge','V06 · Advantages and disadvantages','V07 · Track each other’s progress','V08 · Learning, also, communication','R01 · False và Not Given','W01 · Mở bài, thân bài, kết bài','W02 · Luận điểm, giải thích, ví dụ','W03 · Viết đủ 250 từ']];
 function errors(){return '<div class="pair" style="align-items:start">'+lists.map((l,i)=>`<div class="card pad person p${i}"><div class="line"><h2>${names[i]}</h2><span class="badge">${data[i].errors.length}/${l.length} đã sửa</span></div><p>${i?'Danh sách từ bài kiểm tra B':'Gợi ý dựa trên nhận xét đầu vào'}</p>${l.map((t,k)=>`<label class="task"><input type="checkbox" ${i===me?'':'disabled'} ${data[i].errors.includes(k)?'checked':''} onchange="fix(${k})"><span>${t}</span></label>`).join('')}</div>`).join('')+'</div>'}
-function fix(k){let l=data[me].errors;data[me].errors=l.includes(k)?l.filter(x=>x!==k):[...l,k];changed()}
+function fix(k){let l=data[me].errors;data[me].errors=l.includes(k)?l.filter(x=>x!==k):[...l,k];changed('errors')}
 function plan(){return ['Củng cố nền tảng','Vận dụng vào bài viết và giao tiếp','Luyện từng dạng bài','Thi thử và sửa lỗi'].map((t,i)=>`<article class="card pad"><div class="kicker">Tuần ${13*i+1} – ${13*i+13}</div><h2>${t}</h2><p>${['Hoàn tất Listening và Speaking. Ôn cấu trúc câu, ngữ pháp và từ loại.','Luyện nghe, nói và phát triển đoạn văn. Đổi bài viết để góp ý mỗi tuần.','Tập trung dạng câu hay sai, đọc có giới hạn thời gian và viết Task 2 đủ 250 từ.','Làm đề trọn vẹn, đối chiếu kết quả và ôn lại lỗi còn lặp.'][i]}</p>${names.map((n,j)=>`<span class="person p${j} badge">${n} · ${[['4.0–4.5','4.5–5.0','5.5–6.0','7.0'],['4.0–4.5','5.0–5.5','5.5–6.0','7.0']][j][i]}</span> `).join('')}</article>`).join('')}
 function dialog(title,fields,fn,label='Lưu'){
- $('heading').textContent=title;$('fields').innerHTML=fields;$('err').textContent='';$('save').textContent=label;$('save').disabled=false;
+ $('heading').textContent=title;$('fields').innerHTML=fields;$('err').textContent='';$('save').textContent=label;$('save').hidden=false;$('save').disabled=false;
  $('form').onsubmit=async ev=>{ev.preventDefault();$('save').disabled=true;try{await fn();modal.close()}catch(e){$('err').textContent=e.message}finally{$('save').disabled=false}};modal.showModal()
 }
 function backup(){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({Vy:data[0],Cuong:data[1]},null,2)],{type:'application/json'}));a.download='hoc-doi-'+today()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
-modal.addEventListener('close',()=>{if(!modal.open&&document.getElementById('token'))document.getElementById('token').value=''});function settings(i=me){
- if(online){dialog('Đồng bộ GitHub',`<p>${esc(repo)} · ${names[me]} · Cập nhật mỗi 20 giây khi mở trang.</p><button type="button" onclick="backup()">Tải bản sao JSON</button><button type="button" onclick="modal.close();syncNow()">Đồng bộ ngay</button><button type="button" onclick="if(!busy){token='';online=false;dirty=false;conflict=false;scope='local';data=read(scope,[blank(),blank()]);status('Kết nối GitHub');$('msg').textContent='';modal.close();render();settings(${i})}" ${busy?'disabled':''}>Ngắt kết nối / đổi hồ sơ</button><small>Bản chưa gửi được giữ riêng trên máy cho lần kết nối sau.</small>`,()=>{},'Đóng');return}
- dialog('Kết nối hai máy',`<p>Nhật ký chung · <a href="https://github.com/PhamDuyCuong113/hoc-doi-data" target="_blank" rel="noopener noreferrer">hoc-doi-data ↗</a></p><label>Hồ sơ trên máy này<select id="profile">${names.map((n,k)=>`<option value="${k}" ${i===k?'selected':''}>${n}</option>`).join('')}</select></label><label>Token GitHub của bạn<input id="token" type="password" autocomplete="off" required placeholder="Chỉ dùng trong lần mở trang này"></label><small>Không gửi token cho người khác. Khi tải lại trang, bạn cần kết nối lại. Dữ liệu đã đồng bộ nằm trong kho riêng.</small><details><summary>Cách cấp quyền</summary><p>Cường có thể <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer">tạo token giới hạn</a> cho riêng hoc-doi-data, cấp Contents → Read and write.</p><p>Vy cần chấp nhận lời mời vào kho bằng tài khoản riêng. Nếu là cộng tác viên ngoài, GitHub yêu cầu token classic có quyền repo rộng. Chỉ dùng nếu chấp nhận phạm vi đó.</p><p>Giao diện chỉ sửa hồ sơ đã chọn. Người có quyền ghi kho có thể thay đổi cả hai tệp trên GitHub.</p></details><label style="display:flex;align-items:start"><input type="checkbox" id="importLocal" checked>Nhập dữ liệu hồ sơ trên máy nếu nhật ký GitHub còn trống.</label><button type="button" onclick="backup()">Tải bản sao JSON trên máy</button>`,connect,'Kết nối GitHub')
+const supplied=location.hash.match(/^#p=([a-f0-9]{48})$/)?.[1],pair=supplied||read('pair','');
+const key='room:'+pair,shared=()=>location.origin+location.pathname+'#p='+pair;
+let pending=read(key+':out',{}),db,sdk,room,connected=false,ready=false,sending=false,failed=false;
+let chosen=read(key+':name',null);
+me=chosen??0;
+data=pair?read(key,[blank(),blank()]):read('local',[blank(),blank()]);
+function banner(){
+ const n=Object.keys(pending).length;
+ $('status').textContent=!pair?'Nhập link chung':failed?'Thử lại':!connected?'Đang kết nối':n?'Đang lưu…':ready?'Đã đồng bộ':'Đang tải…';
+ $('dot').style.background=connected&&ready&&!n&&!failed?'#1f995d':'#d5802e';
+ $('msg').textContent=failed?'Chưa kết nối được. Kiểm tra mạng hoặc mở lại link chung.':!pair?'Đây là bản trên máy. Mở link chung của hai bạn để đồng bộ.':!connected&&ready?'Đang ngoại tuyến. Thay đổi được giữ trên máy và sẽ gửi khi có mạng.':n&&!connected?'Đang chờ mạng để gửi dữ liệu.':''
 }
-function status(t,ok=false){$('status').textContent=t;$('dot').style.background=ok?'#249568':'#dd932f'}
-async function api(r,t,path='',options={}){
- let res=await fetch('https://api.github.com/repos/'+r+path,{...options,cache:'no-store',headers:{Authorization:'Bearer '+t,Accept:'application/vnd.github+json','Content-Type':'application/json'},signal:AbortSignal.timeout(15000)});
- if(res.status===401)throw Error('Token không hợp lệ hoặc đã hết hạn.');
- if(res.status===404&&!path)throw Error('Không truy cập được kho riêng. Kiểm tra lời mời và quyền của token.');
- if(res.status===404&&path&&!options.method)return null;
- if(!res.ok)throw Error('GitHub '+res.status+' · '+(res.status===409?'Có thay đổi mới. Thử đồng bộ lại.':'Kiểm tra kho, token và quyền truy cập.'));
- return res.json()
+function switchUser(i){me=i;chosen=i;write(key+':name',i);render()}
+function choose(){
+ dialog('Hôm nay ai học?',`<p>Chọn tên của bạn trên thiết bị này. Bạn có thể đổi bất cứ lúc nào.</p><div class="pick">${names.map((n,i)=>`<button type="button" class="person p${i}" onclick="switchUser(${i});modal.close()">${face(i)}<br>${n}</button>`).join('')}</div>`,()=>{throw Error('Hãy chọn tên của bạn.')});
+ $('save').hidden=true
 }
-async function pull(r,t,i){
- let f=await api(r,t,'/contents/'+files[i]+'.json');if(!f)return null;
- let v=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(f.content),c=>c.charCodeAt(0))));
- if(!v||!v.days||typeof v.days!=='object'||!Array.isArray(v.scores)||v.scores.length!==2||!v.scores.every(n=>n===null||(Number.isFinite(n)&&n>=0&&n<=15))||!Array.isArray(v.errors)||!Object.values(v.days).every(e=>Array.isArray(e.done)&&Number.isFinite(e.minutes)&&typeof e.note==='string'))throw Error('Tệp '+files[i]+'.json không đúng cấu trúc.');
- return {v,sha:f.sha}
+function settings(){
+ let old=read('local',[blank(),blank()])[me],hasOld=Object.keys(old.days).length||old.errors.length||old.scores.some(x=>x!==null);
+ dialog('Không gian học chung',pair?`<p>Hai bạn dùng cùng một link. Ai có link cũng có thể xem và sửa cả hai hồ sơ. Chỉ gửi riêng cho bạn học.</p>
+ <button type="button" onclick="copyLink(this)">Sao chép link chung</button>
+ <button type="button" onclick="modal.close();choose()">Đổi người học · ${names[me]}</button>
+ ${hasOld&&ready?'<button type="button" onclick="importOld()">Nhập từ bản cũ trên máy</button>':''}
+ <button type="button" onclick="backup()">Tải bản sao JSON</button>
+ <button type="button" onclick="location.reload()">Kết nối lại</button>
+ <button type="button" onclick="forget()">Quên link trên máy này</button>`:`<label>Dán link chung của hai bạn<input id="invite" type="url" required></label><p>Bạn có thể sao chép link từ máy đã kết nối.</p>`,
+ ()=>{if(!pair){let code=$('invite').value.trim().match(/#p=([a-f0-9]{48})$/)?.[1];if(!code)throw Error('Link chưa đầy đủ.');location.hash='p='+code;location.reload()}},pair?'Đóng':'Mở phòng học')
 }
-function cache(){write(scope,{v:data[me],sha,dirty})}
-async function connect(){
- let r=repo.toLowerCase(),t=$('token').value.trim(),i=+$('profile').value;
- let info=await api(r,t);
- if(!info.private||info.permissions?.push===false)throw Error('Tài khoản cần quyền ghi vào kho riêng hoc-doi-data.');
- if(info.owner?.login && info.owner.login.toLowerCase()!=='phamduycuong113')throw Error('Sai kho dữ liệu.');
- let both=await Promise.all([0,1].map(k=>pull(r,t,k)));if(!modal.open||!document.getElementById('token')||document.getElementById('token').value.trim()!==t)return;
- let local=data[i],hasEntries=v=>Object.keys(v.days).length>0||v.errors.length>0||v.scores.some(x=>x!==null);
- let imported=$('importLocal').checked&&hasEntries(local)&&!hasEntries(both[i]?.v||blank());
- repo=r;token=t;me=i;scope=r+'/'+me;let prev=read(scope,null),mine=both[me];
- data=both.map((f,k)=>f?.v??(k===me?data[k]:blank()));sha=mine?.sha||'';dirty=!mine;
- if(imported){data[me]=local;dirty=true}
- if(prev?.dirty){data[me]=prev.v;sha=prev.sha;dirty=true}
- online=true;write('me',me);$('token').value='';cache();render();await syncNow()
+async function copyLink(btn){try{await navigator.clipboard.writeText(shared());btn.textContent='Đã sao chép link'}catch{prompt('Sao chép link này',shared())}}
+function forget(){
+ if(Object.keys(pending).length){$('err').textContent='Hãy đợi đồng bộ xong.';return}
+ if(confirm('Hãy giữ lại link riêng trước khi quên thiết bị này.')){for(let k of ['pair',key,key+':name',key+':out'])localStorage.removeItem('hocdoi2:'+k);location.replace(location.pathname)}
 }
-function changed(){if(!online){data[1-me]=read(scope,data)[1-me];$('msg').textContent='Đang lưu riêng trên máy. Chọn Kết nối GitHub để chia sẻ tiến độ.'}if(online){dirty=true;cache();syncNow()}else write(scope,data);render()}
-async function syncNow(){
- if(!online||busy||conflict)return;busy=true;status('Đang đồng bộ');
+function importOld(){
+ let prev=read('local',[blank(),blank()])[me],current=data[me];
+ if(!confirm('Nhập dữ liệu của '+names[me]+' vào các ngày còn trống?'))return;
+ for(let [d,e] of Object.entries(prev.days))if(!current.days[d]&&/^\d{4}-\d\d-\d\d$/.test(d)){current.days[d]=e;queue(d,e)}
+ current.errors=[...new Set([...current.errors,...prev.errors])];queue('errors',current.errors);
+ current.scores=current.scores.map((x,j)=>x??prev.scores[j]);queue('scores',current.scores);changed();modal.close()
+}
+function queue(field,v){pending[files[me]+'/'+field]=JSON.stringify(v)}
+function changed(field){
+ if(!pair){write('local',data);render();return}
+ if(field)queue(field,data[me][field]);
+ write(key,data);write(key+':out',pending);banner();render();flush()
+}
+async function flush(){
+ if(sending||!ready||!connected||failed||!Object.keys(pending).length)return;
+ sending=true;let batch={...pending};
+ try{await sdk.update(room,batch);
+ for(let k in batch)if(pending[k]===batch[k])delete pending[k];
+ write(key+':out',pending)
+ }catch{failed=true}
+ finally{sending=false;banner();if(!failed)flush()}
+}
+function unpack(dst,k,value){
  try{
- let both=await Promise.all([0,1].map(i=>pull(repo,token,i))),remote=both[me],latest=remote?.sha||'';
- data[1-me]=both[1-me]?.v??blank();
- if(dirty&&latest!==sha){
- if(JSON.stringify(remote?.v)!==JSON.stringify(data[me])){
- conflict=true;status('Khác phiên bản');$('msg').innerHTML='Hồ sơ của bạn đã đổi trên thiết bị khác. <button onclick="backup()">Tải bản trên máy</button> <button onclick="resolveVersion(false)">Dùng bản GitHub</button> <button onclick="resolveVersion(true)">Giữ bản máy</button>';window.newest=remote;render();return
- }dirty=false
- }
- conflict=false;
- if(dirty){
- let snapshot=JSON.stringify(data[me]),bin='';for(let byte of new TextEncoder().encode(snapshot))bin+=String.fromCharCode(byte);
- let res=await api(repo,token,'/contents/'+files[me]+'.json',{method:'PUT',body:JSON.stringify({message:'Cập nhật nhật ký '+names[me],content:btoa(bin),sha:sha||undefined})});
- sha=res.content.sha;dirty=JSON.stringify(data[me])!==snapshot
- }else{sha=latest;data[me]=remote?.v??blank()}
- cache();$('msg').textContent='';status('Đã đồng bộ',true);render();if(dirty)setTimeout(syncNow,200)
- }catch(e){status('Chưa đồng bộ');$('msg').textContent=e.message+' Trang sẽ thử lại sau 20 giây.'}finally{busy=false}
+ let x=JSON.parse(value);
+ if(k==='errors'&&Array.isArray(x)&&x.every(Number.isInteger))dst.errors=x;
+ else if(k==='scores'&&Array.isArray(x)&&x.length===2&&x.every(z=>z===null||Number.isFinite(z)&&z>=0&&z<=15))dst.scores=x;
+ else if(/^\d{4}-\d\d-\d\d$/.test(k)&&Array.isArray(x.done)&&x.done.every(t=>Number.isInteger(t)&&t>=0&&t<4)&&Number.isInteger(x.minutes)&&x.minutes>=0&&x.minutes<=1440&&typeof x.note==='string')dst.days[k]={done:[...new Set(x.done)],minutes:x.minutes,note:x.note,at:Number(x.at)||0}
+ }catch{}
 }
-window.addEventListener('beforeunload',e=>{if(online&&dirty){e.preventDefault();e.returnValue=''}});
-document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!modal.open)syncNow()});
-async function resolveVersion(keep){if(!conflict||busy||!confirm('Dùng phiên bản đã chọn cho toàn bộ hồ sơ của bạn?'))return;sha=window.newest?.sha||'';if(!keep)data[me]=window.newest?.v??blank();dirty=keep;conflict=false;cache();render();await syncNow()}
-setInterval(()=>{if(lastToday!==today()&&!modal.open){if(day===lastToday)day=today();lastToday=today();render()}if(!document.hidden&&!conflict&&!modal.open)syncNow()},20000);
-window.addEventListener('storage',ev=>{if(!online&&ev.key==='hocdoi2:local'){data=read(scope,data);render()}});
-const profileLink=files.indexOf(location.hash.slice(1));if(profileLink!==-1)me=profileLink;
-render()
-if(profileLink!==-1)settings(me)
+async function start(){
+ banner();render();if(!pair)return;
+ if(chosen===null)choose();
+ try{
+ sdk=await import('../quayso/firebase-sdk.js');
+ const app=sdk.initializeApp(window.drawFirebaseConfig,'hoc-doi');
+ const auth=sdk.getAuth(app);db=sdk.getDatabase(app);
+ await auth.authStateReady();if(!auth.currentUser)await sdk.signInAnonymously(auth);
+ room=sdk.ref(db,'hocDoi/'+pair);
+ sdk.onValue(sdk.ref(db,'.info/connected'),s=>{connected=!!s.val();banner();flush()});
+ sdk.onValue(room,s=>{
+ let v=s.val()||{},next=[blank(),blank()];
+ files.forEach((f,i)=>{for(const [k,z] of Object.entries(v[f]||{}))unpack(next[i],k,z)});
+ for(const [path,z] of Object.entries(pending)){let [f,k]=path.split('/');unpack(next[files.indexOf(f)],k,z)}
+ data=next;ready=true;failed=false;write(key,data);write('pair',pair);
+ if(supplied&&location.hash)history.replaceState(null,'',location.pathname);
+ banner();render();flush()
+ },()=>{failed=true;banner()})
+ }catch{failed=true;banner()}
+}
+window.addEventListener('hashchange',()=>{if(location.hash.startsWith('#p='))location.reload()});
+window.addEventListener('online',()=>{if(failed&&!modal.open)location.reload()});
+setInterval(()=>{if(lastToday!==today()&&!modal.open){if(day===lastToday)day=today();lastToday=today();render()}},30000);
+start()
+
 </script></html>
