@@ -4,7 +4,7 @@
 @media(max-width:900px){.bar{flex-wrap:wrap;padding:12px 0}nav{order:3;width:100%;justify-content:center;gap:2px}nav button{flex:1;padding:9px 4px}.profile{padding:15px}.face{width:55px;height:55px}.ring{width:72px;height:72px}.tasks{padding:15px 16px 8px}.foot{margin:0 16px}.who{gap:8px}}
 @media(max-width:740px){.pair{grid-template-columns:1fr;gap:15px;margin:16px 0}.logo{font-size:20px}.logo svg{width:32px}main{padding-top:22px}.pad{padding:17px 14px}.week{grid-template-columns:56px repeat(7,1fr);gap:3px}.week button,.week small,.week strong{font-size:11px}.week .day b{display:block;margin:0}.intro{gap:12px}.tabs button{padding:7px 13px}nav button{font-size:12px;white-space:nowrap}.profile h2{font-size:22px}.face{width:62px;height:62px}.line{gap:6px}.date{flex-wrap:wrap}body{font-size:14px}.task small{font-size:12px}.score{font-size:13px}h2{font-size:19px}.foot button{font-size:12px}.week .day{padding:4px 0}.bar{gap:8px}#sync{font-size:12px}}
 </style>
-<header><div class="wrap bar"><div class="logo flex"><svg viewBox="0 0 40 40"><rect width="40" height="40" rx="12" fill="#22493b"/><path fill="#f9c79f" d="M6 11Q14 10 19 15V31Q14 26 6 27Z"/><path fill="#f5f9e1" d="M34 11Q26 10 21 15V31Q26 26 34 27Z"/><circle cx="20" cy="9" r="3" fill="#fff"/></svg>Học đôi</div><nav id="nav"></nav><button id="sync" onclick="settings()"><span id="dot"></span><span id="status">Lưu trên máy</span> ⚙</button></div></header>
+<header><div class="wrap bar"><div class="logo flex"><svg viewBox="0 0 40 40"><rect width="40" height="40" rx="12" fill="#22493b"/><path fill="#f9c79f" d="M6 11Q14 10 19 15V31Q14 26 6 27Z"/><path fill="#f5f9e1" d="M34 11Q26 10 21 15V31Q26 26 34 27Z"/><circle cx="20" cy="9" r="3" fill="#fff"/></svg>Học đôi</div><nav id="nav"></nav><button id="sync" onclick="settings()"><span id="dot"></span><span id="status">Kết nối GitHub</span> ⚙</button></div></header>
 <main class="wrap"><div class="intro"><div><div class="kicker">IELTS 7.0 &nbsp; / &nbsp; Vy & Cường</div><h1 id="title"></h1><div id="subtitle"></div></div><div><small id="identity">Bạn đang dùng hồ sơ</small><div class="tabs" id="tabs"></div></div></div><div id="msg" role="status"></div><div id="app"></div><footer>Học đôi · IELTS 7.0 · 90 phút mỗi ngày · 6 ngày mỗi tuần</footer></main>
 <dialog id="modal"><form id="form"><div class="line"><h2 id="heading"></h2><button type="button" onclick="modal.close()" aria-label="Đóng">✕</button></div><div class="stack space" id="fields"></div><p id="err" role="alert"></p><button class="wide dark" id="save">Lưu</button></form></dialog>
 <script>
@@ -12,7 +12,7 @@ const $=s=>document.getElementById(s),modal=$('modal'),names=['Vy','Cường'],g
 const iso=d=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-'),today=()=>iso(new Date()),date=s=>new Date(s+'T12:00:00'),add=(s,n)=>{let d=date(s);d.setDate(d.getDate()+n);return iso(d)},fmt=s=>s.split('-').reverse().slice(0,2).join('/');
 let lastToday=today(),day=today(),tab=0,me=0,repo='',token='',sha='',busy=false,dirty=false,conflict=false,scope='local',data,online=false;
 const blank=()=>({days:{},scores:[null,null],errors:[]}),read=(k,f)=>{try{return JSON.parse(localStorage.getItem('hocdoi2:'+k))??f}catch{return f}},write=(k,v)=>{try{localStorage.setItem('hocdoi2:'+k,JSON.stringify(v))}catch{$('msg').textContent='Trình duyệt không lưu được. Hãy tải bản sao JSON.'}};
-data=read(scope,[blank(),blank()]);me=read('me',0);repo=read('repo','');
+data=read(scope,[blank(),blank()]);me=read('me',0);repo='PhamDuyCuong113/hoc-doi-data';
 function face(i){return `<svg class="face" viewBox="0 0 84 84" aria-hidden="true"><defs><clipPath id="clip${i}"><circle cx="42" cy="42" r="42"/></clipPath></defs><g clip-path="url(#clip${i})"><rect width="84" height="84" fill="${i?'#b5d4ff':'#ffc8aa'}"/><path d="M10 87Q14 63 42 63T74 87" fill="${i?'#3758a7':'#df633c'}"/><path d="M35 56V68Q42 77 49 68V56" fill="#e9a275"/>${i?'':'<path d="M12 64Q10 9 36 9Q71 2 72 66Q65 74 55 69L26 71Z" fill="#402b2a"/>'}<path d="M21 36Q22 14 42 14T63 36V46Q61 63 42 65Q22 62 21 46Z" fill="#ffce9f"/><g fill="#352928"><path d="${i?'M19 43Q8 28 19 18Q14 9 32 10Q48 0 59 13Q78 17 64 44L58 28Q47 35 32 26L24 37Z':'M17 39Q13 10 38 8Q68 6 67 42Q48 36 40 22Q35 35 17 39Z'}"/><ellipse cx="33" cy="42" rx="2" ry="3"/><ellipse cx="51" cy="42" rx="2" ry="3"/></g><path d="M37 52Q42 57 47 52" fill="none" stroke="#9c493d" stroke-width="2" stroke-linecap="round"/>${i?'<g stroke="#292a32" stroke-width="1.6" fill="none"><circle cx="32" cy="42" r="8"/><circle cx="52" cy="42" r="8"/><path d="M40 42H44"/></g>':'<path d="M28 48h4m20 0h4" stroke="#ff9077" stroke-width="4" stroke-linecap="round"/><path d="M21 24l6-6" stroke="#ffbe42" stroke-width="4" stroke-linecap="round"/>'}</g></svg>`}
 const tasks=[['Ôn câu điều ước với wish','Đọc và phân biệt False / Not Given','Viết đoạn văn nêu quan điểm'],['Ôn câu đơn, câu ghép và câu phức','Nghe và chép lại 5 câu','Kể về thói quen học tập'],['Ôn danh từ đếm được','Đọc và tìm ý chính','Viết đoạn có dẫn chứng'],['Ôn cụm từ thường gặp','Nghe và ghi từ khóa','Nói về ưu điểm của học trực tuyến'],['Ôn các dạng từ','Đọc và trả lời câu hỏi ngắn','Viết mở bài Task 2'],['Ôn từ vựng trong tuần','Nghe và tóm tắt nội dung','Đổi bài và góp ý cho nhau'],['Ôn nhẹ từ đã học','Nghe chủ đề yêu thích','Trò chuyện bằng tiếng Anh']];
 const personal=[['Luyện từ vựng chủ động','Phân biệt False và Not Given','Diễn đạt lại câu bằng tiếng Anh','Mở rộng ý bằng ví dụ'],['Sửa lỗi chia động từ','Phân biệt tính từ và danh từ','Nối câu bằng mệnh đề quan hệ','Sắp xếp ý trong đoạn văn']];
@@ -52,12 +52,14 @@ function dialog(title,fields,fn,label='Lưu'){
 }
 function backup(){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({Vy:data[0],Cuong:data[1]},null,2)],{type:'application/json'}));a.download='hoc-doi-'+today()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
 modal.addEventListener('close',()=>{if(!modal.open&&document.getElementById('token'))document.getElementById('token').value=''});function settings(i=me){
- if(online){dialog('Đồng bộ GitHub',`<p>${esc(repo)} · ${names[me]} · Cập nhật mỗi 20 giây khi mở trang.</p><button type="button" onclick="backup()">Tải bản sao JSON</button><button type="button" onclick="modal.close();syncNow()">Đồng bộ ngay</button><button type="button" onclick="if(!busy){token='';online=false;dirty=false;conflict=false;scope='local';data=read(scope,[blank(),blank()]);status('Lưu trên máy');$('msg').textContent='';modal.close();render();settings(${i})}" ${busy?'disabled':''}>Ngắt kết nối / đổi hồ sơ</button><small>Bản chưa gửi được giữ riêng trên máy cho lần kết nối sau.</small>`,()=>{},'Đóng');return}
- dialog('Học cùng nhau',`<p>Chế độ trên máy cho phép đổi hồ sơ. Để xem nhau từ hai thiết bị, cả hai kết nối cùng một kho GitHub riêng tư.</p><label>Hồ sơ<select id="profile">${names.map((n,k)=>`<option value="${k}" ${i===k?'selected':''}>${n}</option>`).join('')}</select></label><label>Kho dữ liệu đã có README<input id="repo" value="${esc(repo)}" placeholder="ten-github/ielts-private" pattern="[a-zA-Z0-9_.\\-]+/[a-zA-Z0-9_.\\-]+" required></label><label>Token GitHub cá nhân<input id="token" type="password" autocomplete="off" required></label><small>Chỉ dùng trên trang tin cậy. Token cần quyền Contents đọc và ghi, chỉ giữ trong phiên trang. Lần đầu tạo tệp sẽ dùng dữ liệu hồ sơ trên máy. Nếu đã có tệp, trang sẽ mở bản trên GitHub.</small><details><summary>Hướng dẫn cho hai người</summary><p>Một người tạo kho Private có README, mời người kia làm cộng tác viên. Mỗi người dùng token riêng có quyền ghi vào kho đó. Nếu tài khoản cộng tác viên không chọn được kho khi cấp token, hãy dùng kho của tổ chức mà cả hai là thành viên và có quyền ghi. Không gửi token cho nhau.</p><p>Hai tệp vy.json và cuong.json dùng nhánh mặc định. Đây là cách chia hồ sơ giữa hai người tin tưởng nhau. Quyền ghi GitHub áp dụng cho cả kho.</p></details><button type="button" onclick="backup()">Tải bản sao JSON</button>`,connect,'Kết nối GitHub')
+ if(online){dialog('Đồng bộ GitHub',`<p>${esc(repo)} · ${names[me]} · Cập nhật mỗi 20 giây khi mở trang.</p><button type="button" onclick="backup()">Tải bản sao JSON</button><button type="button" onclick="modal.close();syncNow()">Đồng bộ ngay</button><button type="button" onclick="if(!busy){token='';online=false;dirty=false;conflict=false;scope='local';data=read(scope,[blank(),blank()]);status('Kết nối GitHub');$('msg').textContent='';modal.close();render();settings(${i})}" ${busy?'disabled':''}>Ngắt kết nối / đổi hồ sơ</button><small>Bản chưa gửi được giữ riêng trên máy cho lần kết nối sau.</small>`,()=>{},'Đóng');return}
+ dialog('Kết nối hai máy',`<p>Nhật ký chung · <a href="https://github.com/PhamDuyCuong113/hoc-doi-data" target="_blank" rel="noopener noreferrer">hoc-doi-data ↗</a></p><label>Hồ sơ trên máy này<select id="profile">${names.map((n,k)=>`<option value="${k}" ${i===k?'selected':''}>${n}</option>`).join('')}</select></label><label>Token GitHub của bạn<input id="token" type="password" autocomplete="off" required placeholder="Chỉ dùng trong lần mở trang này"></label><small>Không gửi token cho người khác. Khi tải lại trang, bạn cần kết nối lại. Dữ liệu đã đồng bộ nằm trong kho riêng.</small><details><summary>Cách cấp quyền</summary><p>Cường có thể <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer">tạo token giới hạn</a> cho riêng hoc-doi-data, cấp Contents → Read and write.</p><p>Vy cần chấp nhận lời mời vào kho bằng tài khoản riêng. Nếu là cộng tác viên ngoài, GitHub yêu cầu token classic có quyền repo rộng. Chỉ dùng nếu chấp nhận phạm vi đó.</p><p>Giao diện chỉ sửa hồ sơ đã chọn. Người có quyền ghi kho có thể thay đổi cả hai tệp trên GitHub.</p></details><label style="display:flex;align-items:start"><input type="checkbox" id="importLocal" checked>Nhập dữ liệu hồ sơ trên máy nếu nhật ký GitHub còn trống.</label><button type="button" onclick="backup()">Tải bản sao JSON trên máy</button>`,connect,'Kết nối GitHub')
 }
 function status(t,ok=false){$('status').textContent=t;$('dot').style.background=ok?'#249568':'#dd932f'}
 async function api(r,t,path='',options={}){
  let res=await fetch('https://api.github.com/repos/'+r+path,{...options,cache:'no-store',headers:{Authorization:'Bearer '+t,Accept:'application/vnd.github+json','Content-Type':'application/json'},signal:AbortSignal.timeout(15000)});
+ if(res.status===401)throw Error('Token không hợp lệ hoặc đã hết hạn.');
+ if(res.status===404&&!path)throw Error('Không truy cập được kho riêng. Kiểm tra lời mời và quyền của token.');
  if(res.status===404&&path&&!options.method)return null;
  if(!res.ok)throw Error('GitHub '+res.status+' · '+(res.status===409?'Có thay đổi mới. Thử đồng bộ lại.':'Kiểm tra kho, token và quyền truy cập.'));
  return res.json()
@@ -70,17 +72,22 @@ async function pull(r,t,i){
 }
 function cache(){write(scope,{v:data[me],sha,dirty})}
 async function connect(){
- let r=$('repo').value.trim().toLowerCase(),t=$('token').value.trim(),i=+$('profile').value;
- if(!(await api(r,t)).private)throw Error('Hãy dùng kho riêng tư để bảo vệ nhật ký học.');
+ let r=repo.toLowerCase(),t=$('token').value.trim(),i=+$('profile').value;
+ let info=await api(r,t);
+ if(!info.private||info.permissions?.push===false)throw Error('Tài khoản cần quyền ghi vào kho riêng hoc-doi-data.');
+ if(info.owner?.login && info.owner.login.toLowerCase()!=='phamduycuong113')throw Error('Sai kho dữ liệu.');
  let both=await Promise.all([0,1].map(k=>pull(r,t,k)));if(!modal.open||!document.getElementById('token')||document.getElementById('token').value.trim()!==t)return;
+ let local=data[i],hasEntries=v=>Object.keys(v.days).length>0||v.errors.length>0||v.scores.some(x=>x!==null);
+ let imported=$('importLocal').checked&&hasEntries(local)&&!hasEntries(both[i]?.v||blank());
  repo=r;token=t;me=i;scope=r+'/'+me;let prev=read(scope,null),mine=both[me];
  data=both.map((f,k)=>f?.v??(k===me?data[k]:blank()));sha=mine?.sha||'';dirty=!mine;
+ if(imported){data[me]=local;dirty=true}
  if(prev?.dirty){data[me]=prev.v;sha=prev.sha;dirty=true}
- online=true;write('repo',repo);write('me',me);$('token').value='';cache();render();syncNow()
+ online=true;write('me',me);$('token').value='';cache();render();await syncNow()
 }
-function changed(){if(!online)data[1-me]=read(scope,data)[1-me];if(online){dirty=true;cache();syncNow()}else write(scope,data);render()}
+function changed(){if(!online){data[1-me]=read(scope,data)[1-me];$('msg').textContent='Đang lưu riêng trên máy. Chọn Kết nối GitHub để chia sẻ tiến độ.'}if(online){dirty=true;cache();syncNow()}else write(scope,data);render()}
 async function syncNow(){
- if(!online||busy)return;busy=true;status('Đang đồng bộ');
+ if(!online||busy||conflict)return;busy=true;status('Đang đồng bộ');
  try{
  let both=await Promise.all([0,1].map(i=>pull(repo,token,i))),remote=both[me],latest=remote?.sha||'';
  data[1-me]=both[1-me]?.v??blank();
@@ -98,8 +105,12 @@ async function syncNow(){
  cache();$('msg').textContent='';status('Đã đồng bộ',true);render();if(dirty)setTimeout(syncNow,200)
  }catch(e){status('Chưa đồng bộ');$('msg').textContent=e.message+' Trang sẽ thử lại sau 20 giây.'}finally{busy=false}
 }
-function resolveVersion(keep){if(!conflict||busy||!confirm('Dùng phiên bản đã chọn cho toàn bộ hồ sơ của bạn?'))return;sha=window.newest?.sha||'';if(!keep)data[me]=window.newest?.v??blank();dirty=keep;conflict=false;cache();render();syncNow()}
+window.addEventListener('beforeunload',e=>{if(online&&dirty){e.preventDefault();e.returnValue=''}});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!modal.open)syncNow()});
+async function resolveVersion(keep){if(!conflict||busy||!confirm('Dùng phiên bản đã chọn cho toàn bộ hồ sơ của bạn?'))return;sha=window.newest?.sha||'';if(!keep)data[me]=window.newest?.v??blank();dirty=keep;conflict=false;cache();render();await syncNow()}
 setInterval(()=>{if(lastToday!==today()&&!modal.open){if(day===lastToday)day=today();lastToday=today();render()}if(!document.hidden&&!conflict&&!modal.open)syncNow()},20000);
 window.addEventListener('storage',ev=>{if(!online&&ev.key==='hocdoi2:local'){data=read(scope,data);render()}});
+const profileLink=files.indexOf(location.hash.slice(1));if(profileLink!==-1)me=profileLink;
 render()
+if(profileLink!==-1)settings(me)
 </script></html>
