@@ -13,7 +13,7 @@
 @media(max-width:740px){.mine{order:-1}}
 </style>
 <header><div class="wrap bar"><div class="logo flex"><svg viewBox="0 0 40 40"><rect width="40" height="40" rx="12" fill="#22493b"/><path fill="#f9c79f" d="M6 11Q14 10 19 15V31Q14 26 6 27Z"/><path fill="#f5f9e1" d="M34 11Q26 10 21 15V31Q26 26 34 27Z"/><circle cx="20" cy="9" r="3" fill="#fff"/></svg>Học đôi</div><nav id="nav"></nav><button id="sync" onclick="settings()"><span id="dot"></span><span id="status">Đang kết nối</span> ⚙</button></div></header>
-<main class="wrap"><div class="intro"><div><div class="kicker">IELTS 7.0 &nbsp; / &nbsp; Vy & Cường</div><h1 id="title"></h1><div id="subtitle"></div></div><div><small id="identity">Bạn đang dùng hồ sơ</small><div class="tabs" id="tabs"></div></div></div><div id="msg" role="status"></div><div id="app"></div><footer>Học đôi · IELTS 7.0 · 90 phút mỗi ngày · 6 ngày mỗi tuần</footer></main>
+<main class="wrap"><div class="intro"><div><div class="kicker">IELTS 7.0 &nbsp; / &nbsp; Vy & Cường</div><h1 id="title"></h1><div id="subtitle"></div></div><div><small id="identity">Bạn đang dùng hồ sơ</small><div class="tabs" id="tabs"></div></div></div><div id="msg" role="status"></div><div id="app"></div><footer>Học đôi · IELTS 7.0 · 30–60 phút mỗi ngày · 5 ngày mỗi tuần</footer></main>
 <dialog id="modal"><form id="form"><div class="line"><h2 id="heading"></h2><button type="button" onclick="modal.close()" aria-label="Đóng">✕</button></div><div class="stack space" id="fields"></div><p id="err" role="alert"></p><button class="wide dark" id="save">Lưu</button></form></dialog>
 <script src="../quayso/firebase-config.js"></script>
 <script>
@@ -40,8 +40,9 @@ function studied(e){return !!e&&(e.minutes>0||e.done.length>0)}
 function stats(i){
  const days=data[i].days,now=today(),dates=Object.keys(days).filter(d=>d<=now&&studied(days[d])).sort();
  let best=0,run=0,last='',minutes=0;
- for(let d of dates){run=last&&add(last,1)===d?run+1:1;best=Math.max(best,run);minutes+=days[d].minutes;last=d}
- return {streak:last===now||last===add(now,-1)?run:0,best,total:dates.length,minutes}
+ function prev(d){do{d=add(d,-1)}while(weekend(d));return d}
+ for(let d of dates){minutes+=days[d].minutes;if(weekend(d))continue;run=last&&prev(d)===last?run+1:1;best=Math.max(best,run);minutes+=days[d].minutes;last=d}
+ return {streak:last===now||last===prev(now)?run:0,best,total:dates.length,minutes}
 }
 function metrics(i){
  const s=stats(i),h=Math.floor(s.minutes/60),m=s.minutes%60;
@@ -52,16 +53,16 @@ function monthGrid(){
  let together=0,html='';
  for(let j=0;j<count;j++){let dt=add(first,j),a=studied(entry(0,dt)),b=studied(entry(1,dt));if(a&&b)together++;
  html+=`<button class="${dt===day?'selected':''}" onclick="go('${dt}');window.scrollTo({top:0,behavior:'smooth'})" aria-label="${fmt(dt)} ${a?'Vy':''} ${b?'Cường':''}" style="${j?'':'grid-column-start:'+((d.getDay()+6)%7+1)}">${j+1}<span><i class="${a?'peach':''}"></i><i class="${b?'blue':''}"></i></span></button>`}
- return `<section class="card pad space"><div class="line"><h2>Tháng ${d.getMonth()+1}/${d.getFullYear()}</h2><div class="flex"><button onclick="go(add('${first}',-1))" aria-label="Tháng trước">‹</button><button onclick="go(add('${end}',1))" aria-label="Tháng sau">›</button></div></div><div class="line space"><span class="flex"><span><i class="peach"></i> Vy</span><span><i class="blue"></i> Cường</span></span><strong>${together} ngày cùng học</strong></div><div class="cal">${['T2','T3','T4','T5','T6','T7','CN'].map(x=>'<small>'+x+'</small>').join('')}${html}</div><p class="subtle">Tích một bài hoặc ghi ít nhất 1 phút để tính ngày học. Chuỗi gồm các ngày liên tiếp, kể cả Chủ nhật. Nếu hôm nay chưa học, bạn còn đến hết ngày để nối dài chuỗi.</p></section>`
+ return `<section class="card pad space"><div class="line"><h2>Tháng ${d.getMonth()+1}/${d.getFullYear()}</h2><div class="flex"><button onclick="go(add('${first}',-1))" aria-label="Tháng trước">‹</button><button onclick="go(add('${end}',1))" aria-label="Tháng sau">›</button></div></div><div class="line space"><span class="flex"><span><i class="peach"></i> Vy</span><span><i class="blue"></i> Cường</span></span><strong>${together} ngày cùng học</strong></div><div class="cal">${['T2','T3','T4','T5','T6','T7','CN'].map(x=>'<small>'+x+'</small>').join('')}${html}</div><p class="subtle">Tích một bài hoặc ghi ít nhất 1 phút để tính ngày học. Chuỗi chỉ tính thứ Hai đến thứ Sáu. Học cuối tuần cộng vào tổng ngày và thời gian, nghỉ không mất chuỗi.</p></section>`
 }
 
-function daily(){let start=add(day,-dow()),dates=Array.from({length:7},(_,i)=>add(start,i));
-return `<div class="pair">${names.map((n,i)=>{
- let e=entry(i),items=[...tasks[dow()],personal[i][Math.floor(date(day)/86400000)%4]],future=day>today();
- return `<div class="card person p${i} ${i===me?'mine':''}"><div class="line profile"><div class="who">${face(i)}<div><h2>${n}</h2><p>IELTS ${goals[i]}</p></div></div><div class="ring" style="--value:${Math.min(100,e.minutes/90*100)}%"><div>${e.minutes}<small>/ 90 phút</small></div></div></div>${metrics(i)}<div class="tasks"><div class="line"><strong>${dow()===6?'Ôn tùy chọn':'Bài học trong ngày'}</strong><span class="badge">${e.done.length}/4 bài</span></div>
- ${items.map((t,k)=>`<label class="task"><input type="checkbox" ${permitted(i)?'':'disabled'} ${e.done.includes(k)?'checked':''} onchange="toggleTask(${k})"><span>${t}${k===3?' <small class="badge">Riêng</small>':''}</span><small>${[15,20,30,25][k]} phút</small></label>`).join('')}</div>
+function daily(){let w=weekOf(day),during=w>=0&&w<52,rest=weekend(day),start=add(day,-dow()),dates=Array.from({length:7},(_,i)=>add(start,i));
+return `<article class="card pad"><div class="line"><h2>${during?'Tuần '+(w+1)+' · '+topic(w):w<0?'Chuẩn bị cho tuần 1':'Tổng kết 52 tuần'}</h2><button onclick="tab=3;render()">Lộ trình ↗</button></div><p>${rest?'Ngày nghỉ · Không cần học bù để giữ chuỗi.':during?phase(w)[3]+' · 30 phút chính + 2 phần 15 phút tùy chọn.':w<0?'Bắt đầu thứ Hai 04/01/2027. Trước đó có thể ôn nhẹ theo gợi ý dưới đây.':'So lại bài thi thử với mục tiêu 7.0 và chọn kỹ năng cần củng cố.'}</p></article><div class="pair">${names.map((n,i)=>{
+ let e=entry(i),items=rest?[]:during?lesson(w,dow(),i):[...tasks[dow()],personal[i][Math.floor(date(day)/86400000)%4]],future=day>today();
+ return `<div class="card person p${i} ${i===me?'mine':''}"><div class="line profile"><div class="who">${face(i)}<div><h2>${n}</h2><p>IELTS ${goals[i]}</p></div></div><div class="ring" style="--value:${Math.min(100,e.minutes/30*100)}%"><div>${e.minutes}<small>/ 30 phút</small></div></div></div>${metrics(i)}<div class="tasks"><div class="line"><strong>${rest?'Nghỉ cuối tuần':during?['Nghe','Đọc','Viết','Nói','Chữa bài'][dow()]:'Ôn tự chọn'}</strong><span class="badge">${rest?'Nghỉ':e.done.filter(k=>k<2).length+'/2 bài chính'}</span></div>
+ ${items.map((t,k)=>`<label class="task"><input type="checkbox" ${permitted(i)?'':'disabled'} ${e.done.includes(k)?'checked':''} onchange="toggleTask(${k})"><span>${t}${k>=2?' <small>· Tùy chọn</small>':''}${k===3?' <small class="badge">Riêng</small>':''}</span><small>${[10,20,15,15][k]} phút</small></label>`).join('')}</div>
  <div class="line foot"><small>${e.at?'Cập nhật '+new Date(e.at).toLocaleString('vi-VN',{hour:'2-digit',minute:'2-digit',day:'2-digit',month:'2-digit'}):future?'Chưa đến ngày học':'Chưa ghi nhận hoạt động'}</small>${permitted(i)?'<button onclick="logDay()">＋ Ghi giờ học</button>':i!==me?'<span class="badge">Chỉ xem</span>':''}</div>${e.note?`<div class="note">${esc(e.note)}</div>`:''}</div>`}).join('')}</div>
- <div class="card pad"><div class="line"><h2>Nhịp học trong tuần</h2><small>${fmt(start)} – ${fmt(dates[6])}</small></div><div class="week"><small>Phút học</small>${dates.map((d,j)=>`<button class="day ${d===day?'selected':''}" onclick="go('${d}')">${j===6?'CN':'T'+(j+2)}<b>${d.slice(-2)}</b></button>`).join('')}${names.map((n,i)=>`<strong>${n}<br><small>${dates.filter(d=>studied(entry(i,d))).length}/6 ngày</small></strong>`+dates.map(d=>{let e=entry(i,d);return `<button class="person p${i} ${e.minutes||e.done.length?'filled':''} ${d===day?'selected':''}" onclick="go('${d}')" title="${e.done.length}/4 bài">${e.minutes|| (e.done.length?'•':'–')}${e.minutes>=90?' ✓':''}</button>`}).join('')).join('')}</div><small style="display:block;margin-top:12px">• Đã làm bài, chưa ghi phút &nbsp; · &nbsp; ✓ Đủ 90 phút</small></div>${monthGrid()}<p class="space subtle">Mục tiêu chung của Vy và Cường là IELTS 7.0. Lịch gợi ý lặp theo tuần, Chủ nhật nghỉ hoặc ôn nhẹ. Tích bài và ghi số phút thực học riêng.</p>`}
+ <div class="card pad"><div class="line"><h2>Nhịp học trong tuần</h2><small>${fmt(start)} – ${fmt(dates[6])}</small></div><div class="week"><small>Phút học</small>${dates.map((d,j)=>`<button class="day ${d===day?'selected':''}" onclick="go('${d}')">${j===6?'CN':'T'+(j+2)}<b>${d.slice(-2)}</b></button>`).join('')}${names.map((n,i)=>`<strong>${n}<br><small>${dates.slice(0,5).filter(d=>studied(entry(i,d))).length}/5 ngày</small></strong>`+dates.map(d=>{let e=entry(i,d);return `<button class="person p${i} ${e.minutes||e.done.length?'filled':''} ${d===day?'selected':''}" onclick="go('${d}')" title="${e.done.length}/4 bài">${e.minutes|| (e.done.length?'•':'–')}${e.minutes>=30?' ✓':''}</button>`}).join('')).join('')}</div><small style="display:block;margin-top:12px">• Đã làm bài, chưa ghi phút &nbsp; · &nbsp; ✓ Đủ 30 phút</small></div>${monthGrid()}<p class="space subtle">Mục tiêu chung của Vy và Cường là IELTS 7.0. Thứ Hai đến thứ Sáu. Nghỉ cuối tuần. Tích bài và ghi số phút thực học riêng.</p>`}
 function toggleTask(k){if(!permitted(me))return;let e=entry(me);e.done=e.done.includes(k)?e.done.filter(x=>x!==k):[...e.done,k];saveDay(e)}
 function saveDay(e){e.at=Date.now();data[me].days[day]=e;if(pair)queue(day,e);changed()}
 function logDay(){let e=entry(me),loggedDay=day;dialog('Buổi học của '+names[me],`<label>Tổng số phút đã học ngày ${fmt(day)}<input id="mins" required type="number" min="0" max="1440" value="${e.minutes}"></label><label>Ghi chú để bạn cùng học xem<textarea id="note" rows="4" maxlength="1500" placeholder="Mình đã luyện gì, còn vướng ở đâu?">${esc(e.note)}</textarea></label>`,()=>{day=loggedDay;e=entry(me);e.minutes=+$('mins').value;e.note=$('note').value.trim();saveDay(e)})}
@@ -73,7 +74,59 @@ function scoreEdit(){dialog('Bổ sung điểm · '+names[me],['Listening','Spea
 const lists=[['Phân biệt False và Not Given','Dùng từ mới trong câu tự viết','Diễn đạt ý thay vì dịch từng từ','Phát triển luận điểm bằng ví dụ'],['G01 · Wish + could','G02 · My hobbies are…','G03 · The quality is improving','G04 · Before going to bed','G05 · Because it is flexible','G06 · Because of its flexibility','G07 · Things that distract me','G08 · Cấu trúc song song','V01 · Every day và everyday','V02 · Flexibility và flexible','V03 · Communication và communicate','V04 · Stay motivated','V05 · Broaden my knowledge','V06 · Advantages and disadvantages','V07 · Track each other’s progress','V08 · Learning, also, communication','R01 · False và Not Given','W01 · Mở bài, thân bài, kết bài','W02 · Luận điểm, giải thích, ví dụ','W03 · Viết đủ 250 từ']];
 function errors(){return '<div class="pair" style="align-items:start">'+lists.map((l,i)=>`<div class="card pad person p${i}"><div class="line"><h2>${names[i]}</h2><span class="badge">${data[i].errors.length}/${l.length} đã sửa</span></div><p>${i?'Danh sách từ bài kiểm tra B':'Gợi ý dựa trên nhận xét đầu vào'}</p>${l.map((t,k)=>`<label class="task"><input type="checkbox" ${i===me?'':'disabled'} ${data[i].errors.includes(k)?'checked':''} onchange="fix(${k})"><span>${t}</span></label>`).join('')}</div>`).join('')+'</div>'}
 function fix(k){let l=data[me].errors;data[me].errors=l.includes(k)?l.filter(x=>x!==k):[...l,k];changed('errors')}
-function plan(){return ['Củng cố nền tảng','Vận dụng vào bài viết và giao tiếp','Luyện từng dạng bài','Thi thử và sửa lỗi'].map((t,i)=>`<article class="card pad"><div class="kicker">Tuần ${13*i+1} – ${13*i+13}</div><h2>${t}</h2><p>${['Hoàn tất Listening và Speaking. Ôn cấu trúc câu, ngữ pháp và từ loại.','Luyện nghe, nói và phát triển đoạn văn. Đổi bài viết để góp ý mỗi tuần.','Tập trung dạng câu hay sai, đọc có giới hạn thời gian và viết Task 2 đủ 250 từ.','Làm đề trọn vẹn, đối chiếu kết quả và ôn lại lỗi còn lặp.'][i]}</p>${names.map((n,j)=>`<span class="person p${j} badge">${n} · ${[['4.0–4.5','4.5–5.0','5.5–6.0','7.0'],['4.0–4.5','5.0–5.5','5.5–6.0','7.0']][j][i]}</span> `).join('')}</article>`).join('')}
+const startDate='2027-01-04',weekOf=d=>Math.floor((Date.parse(d)-Date.parse(startDate))/604800000),weekend=d=>[0,6].includes(date(d).getDay());
+const phases=[
+[0,4,'Chẩn đoán và sửa câu','Grammar in Use · Oxford Word Skills · Tactics for Listening (PDF tr. 5–10)','Hoàn tất nghe và nói. Viết 100 từ, tự đánh dấu chủ ngữ và động từ từng câu.'],
+[4,20,'Làm quen bốn kỹ năng','Collins Get Ready for IELTS · chọn cuốn theo kỹ năng trong ngày (tr. 13–21)','Tự làm một bài nghe và đọc mới, ghi số đúng. Nói 2 phút và viết bài Task 2 có kết luận.'],
+[20,40,'Luyện từng dạng bài','Complete IELTS 5–6.5 · bài theo dạng, đối chiếu đáp án và bản ghi (tr. 22–28)','So sánh hai lần làm cùng dạng về độ chính xác và thời gian. Viết đủ 250 từ trong 40 phút.'],
+[40,52,'Luyện đề và đánh giá','Đề Cambridge IELTS chưa làm · chữa lỗi theo kỹ năng (tr. 29–34)','Đối chiếu hai bộ đề gần nhất. Nhờ người có chuyên môn chấm nói và viết trước khi quyết định thi.']
+];
+const blocks=[
+['Chẩn đoán|Thói quen|Sở thích|Học ngoại ngữ','số, tên và giờ','tìm thông tin trực tiếp','câu đơn và hòa hợp chủ ngữ','giới thiệu bản thân'],
+['Gia đình|Bạn bè|Nhà ở|Quê hương','điền biểu mẫu','True / False / Not Given','đoạn nêu ý, giải thích và ví dụ','Part 1, trả lời kèm lý do'],
+['Trường học|Học online|Thư viện|Thi cử','ghi chú bài giảng','nối tiêu đề','Task 2, nêu quan điểm','Part 2, kể một trải nghiệm'],
+['Ăn uống|Thể thao|Giấc ngủ|Sức khỏe','chọn đáp án','điền từ vào tóm tắt','Task 1, mô tả biểu đồ đường','Part 3, giải thích nguyên nhân'],
+['Du lịch|Giao thông|Thành thị|Không gian xanh','chỉ đường trên bản đồ','nối thông tin','Task 2, ưu và nhược điểm','Part 2, tả địa điểm'],
+['Nghề nghiệp|Làm từ xa|Thu nhập|Cân bằng cuộc sống','hội thoại nhiều người','Yes / No / Not Given','Task 2, bàn hai quan điểm','Part 3, so sánh hai cách làm'],
+['Thiết bị|Mạng xã hội|AI|Quyền riêng tư','phân biệt phương án gây nhiễu','nối tên với quan điểm','Task 1, so sánh bảng số liệu','Part 2, tả một đồ vật'],
+['Nước sạch|Rác thải|Năng lượng|Khí hậu','điền sơ đồ','hoàn thành câu','Task 2, vấn đề và giải pháp','Part 3, hệ quả dài hạn'],
+['Khoa học|Sản xuất|Nông nghiệp|Phát minh','ghi quy trình','chú thích sơ đồ','Task 1, mô tả quy trình','Part 2, giải thích cách hoạt động'],
+['Du học|Văn hóa|Di sản|Bảo tàng','nghe bài giảng','đọc đoạn dài có giới hạn giờ','Task 2, câu hỏi hai phần','Part 3, bảo vệ quan điểm'],
+['Đề 1|Đề 2|Đề 3|Đề 4','Part 1 và 2','Passage 1','Task 1, tổng quan và đặc điểm chính','Part 1 và 2'],
+['Đề 5|Đề 6|Đề 7|Đề 8','Part 3 và 4','Passage 2','Task 2, phát triển luận điểm','Part 2 và 3'],
+['Đề 9|Đề 10|Đề 11|Đề 12','bài nghe trọn bộ','Passage 3','Task 2, bài hoàn chỉnh','mô phỏng cả ba phần']
+];
+const topic=w=>blocks[Math.floor(w/4)][0].split('|')[w%4],phase=w=>phases.find(([a,b])=>w>=a&&w<b);
+function lesson(w,d,i){
+ const [,listen,reading,writing,speaking]=blocks[Math.floor(w/4)],step=w%4;
+ const custom=[['Dùng 5 cụm nghe được để kể lại','Giải thích vì sao 2 câu là False hoặc Not Given','Viết lại 3 câu không dịch từng từ','Nói lại với 4 cụm mới','Thêm một ví dụ cụ thể cho luận điểm yếu nhất'],['Chép 5 câu, khoanh đuôi động từ','Đổi dạng 5 từ rồi đặt câu','Rà từng cặp chủ ngữ và động từ','Thu lại, sửa từ loại và câu thiếu động từ','Sửa bố cục và nối hai câu bằng mệnh đề quan hệ']][i][d];
+ if(w===0)return [
+ ['Chọn đoạn nghe chưa học có 10 câu và đáp án','Nghe một lượt, ghi số đúng trên 10 vào ghi chú','Nghe lại với bản ghi, tìm 3 chỗ bỏ sót'],
+ ['Đọc đoạn về học online, gạch từ chỉ mức độ','Làm 5 câu True / False / Not Given, chỉ bằng chứng','Viết 3 câu hỏi để bạn kia làm'],
+ ['Sửa My hobbies is và Before go to bed','Viết 80–100 từ về cách học tiếng Anh của bạn','Đổi bài, đánh dấu lỗi chia động từ và từ nối'],
+ ['Chuẩn bị 3 câu hỏi về sở thích và việc học','Mỗi người thu âm 2 phút, nghe lại và ghi 2 lỗi','Đổi vai, hỏi thêm 3 câu không nhìn giấy'],
+ ['Đối chiếu lỗi nghe và nói của cả hai','Viết lại đoạn hôm thứ Tư, thêm lý do và ví dụ','Chọn 3 lỗi cần kiểm tra lại vào tuần tới']
+ ][d].concat(custom);
+ const rows=[
+ ['Dự đoán 5 từ khóa trước khi nghe','Nghe '+listen+' · ghi số đúng và 2 chỗ nghe nhầm','Chép 30 giây khó nhất và so bản ghi'],
+ ['Đọc câu hỏi, khoanh từ dễ bị diễn đạt lại','Đọc: '+reading+' · giải thích từng đáp án bằng dẫn chứng','Làm lại câu sai, ghi 3 cặp diễn đạt tương đương'],
+ ['Phân tích yêu cầu, lập dàn ý 3 ý','Viết '+writing+' · '+(w<8?'80–120 từ':writing.includes('Task 1')?'150 từ':'viết 2 đoạn thân bài'),'Viết tiếp phần còn thiếu, kiểm tra mạch ý'],
+ ['Ghi 5 cụm gợi ý, không viết nguyên bài','Thu âm '+speaking+' · nghe lại và ghi 2 lỗi','Đổi vai hỏi đáp rồi thu lần hai'],
+ ['Chọn 3 lỗi lặp lại trong tuần','Đổi bài viết, mỗi người sửa 2 câu và viết lại 1 đoạn','Tự kiểm tra 10 cụm từ đã học']
+ ];
+ if(step===3)rows[4]=['So số câu đúng với đầu tháng','Làm lại 5 câu sai và viết lại đoạn yếu nhất','Đánh giá mục tiêu của chặng, chọn kỹ năng cần ôn thêm'];
+ if(w>=20&&writing.includes('Task 2'))rows[2]=['Đọc đề và lập dàn ý trong 5 phút, bắt đầu viết','Viết tiếp hai đoạn thân bài','Hoàn tất bài 250 từ ở phút 40, dành 5 phút soát lỗi'];
+ if(w>=48)rows[0]=['Bắt đầu đề nghe, giữ nguyên tốc độ','Nghe tiếp không dừng, ghi đáp án','Chấm và phân loại câu sai'];
+ return rows[d].concat(custom)
+}
+function openLesson(dt){day=dt;tab=0;render();window.scrollTo(0,0)}
+function plan(){
+ const cur=weekOf(today()),sel=Math.max(0,Math.min(51,cur));
+ return `<article class="card pad"><h2>260 buổi · 130–260 giờ mỗi người</h2><p>04/01/2027 – 31/12/2027 · Thứ Hai đến thứ Sáu. Hai bài đầu đủ 30 phút. Thêm một bài để học 45 phút hoặc cả hai để học 60 phút.</p><p>Vy 49/70 · Cường 56/70. Cả hai viết 10/20, nên mỗi tuần viết một lần và sửa lại một lần. Điểm nghe và nói còn thiếu. Mốc 7.0 là mục tiêu, cần đánh giá lại sau mỗi chặng.</p><p>Vy luyện tìm bằng chứng và diễn đạt ý. Cường sửa hòa hợp chủ ngữ, từ loại và cấu trúc đoạn. Lịch theo hướng Academic.</p><button class="dark" onclick="openLesson('${add(startDate,sel*7)}')">Mở thứ Hai tuần ${sel+1}</button></article>`+phases.map(([a,b,t,src,end])=>`<article class="card pad"><div class="kicker">Tuần ${a+1} – ${b}</div><h2>${t}</h2><p>${src}</p><p><b>Cuối chặng</b> · ${end}</p>${Array.from({length:b-a},(_,j)=>{
+ let w=a+j,dt=add(startDate,w*7);
+ return `<details ${w===sel?'open':''} style="border-top:1px solid #eee;padding:12px 0"><summary style="cursor:pointer"><b>Tuần ${w+1} · ${topic(w)}</b> &nbsp; <small>${fmt(dt)} – ${fmt(add(dt,4))}</small></summary><p>${['Làm quen dạng bài, dùng ví dụ mẫu.','Tự làm trước khi xem đáp án.','Bấm giờ, ghi số lỗi và thời gian.','Dùng bài mới rồi so với đầu tháng.'][w%4]}</p>${Array.from({length:5},(_,k)=>`<div class="flex" style="margin:8px 0"><button style="flex-shrink:0" onclick="openLesson('${add(dt,k)}')">T${k+2} · ${fmt(add(dt,k))}</button><span>${lesson(w,k,me)[1]}</span></div>`).join('')}</details>`}).join('')}</article>`).join('')+`<p class="space">Tham khảo Lộ trình tự học IELTS từ 0 đến 7.5+ (2022). Chọn bài gần chủ đề tuần trong sách đang có. Nếu thiếu thời gian, hoàn thành phần còn lại trong buổi sửa bài thứ Sáu. Bài nghe ngắn tuần đầu chỉ để tự kiểm tra, không quy đổi sang điểm /15.</p>`
+}
+
 function dialog(title,fields,fn,label='Lưu'){
  $('heading').textContent=title;$('fields').innerHTML=fields;$('err').textContent='';$('save').textContent=label;$('save').hidden=false;$('save').disabled=false;
  $('form').onsubmit=async ev=>{ev.preventDefault();$('save').disabled=true;try{await fn();modal.close()}catch(e){$('err').textContent=e.message}finally{$('save').disabled=false}};modal.showModal()
