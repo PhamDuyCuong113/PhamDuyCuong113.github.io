@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Luồng đơn hàng</title>
+<meta name="description" content="Sơ đồ luồng của một đơn hàng logistics Trung - Việt, từ lúc tạo đơn tới khi hoàn thành. Sơ đồ chia cột theo bộ phận: khách, mua hàng, kế toán, kho quốc tế, kho đích. Bên dưới là bảng dòng tiền và các nhánh ngoại lệ. Tên khác: flowchart, swimlane, order lifecycle.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600&family=Inter:wght@400;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#16191c);--ink:light-dark(#111315,#eef1f3);--steel:light-dark(#d5dbe0,#2b3238);--pale:light-dark(#eef1f3,#1e2327);--box:light-dark(#fff,#16191c);--dim:light-dark(#4b545b,#aab4bb);--red:light-dark(#d01f12,#ff6a5c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,56px) max(4vw,16px)}.band>*{max-width:1280px;margin-inline:auto}
+.steel{background:var(--steel)}
+h1,h2{font-family:"Inter Tight",Inter,sans-serif;font-weight:600;line-height:1.1;margin-block:0 12px}
+h1{font-size:clamp(32px,4.5vw,46px)}h2{font-size:28px}
+p{max-width:70ch;margin-block:0 16px}figure{margin-block:24px 0}
+.scroll{overflow-x:auto}svg{display:block;width:100%;min-width:1040px;height:auto}
+figcaption{color:var(--dim);font-size:14px;margin-top:10px}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;vertical-align:top;padding:12px 16px 12px 0;border-top:1px solid color-mix(in srgb,var(--ink) 25%,transparent)}
+th{border-top:0;font-size:14px;color:var(--dim)}td:first-child{font-weight:600;width:22%}
+@media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-top:1px solid var(--dim)}.stack td{border:0;padding:3px 0;width:auto!important}}
+</style></head><body>
+<section class="band steel">
+<h1>Một đơn hàng đi qua hệ thống</h1>
+<p>Đơn mua hộ đi từ trên xuống. Đơn ký gửi bỏ qua báo giá, đặt cọc và mua hàng, vào thẳng bước Shop/Xưởng giao. Cập nhật ngày 01/01/2027.</p>
+<figure><div class="scroll"><svg id="flow" role="img" aria-label="Sơ đồ luồng đơn hàng theo năm bộ phận, từ yêu cầu báo giá hoặc giỏ hàng tới Hoàn thành"></svg></div>
+<figcaption>Ô viền đậm là trạng thái của đơn. Ô viền mảnh là thao tác không đổi trạng thái đơn. Nét đứt đỏ là đường quay lại. Riêng phiếu giao do nhân viên tạo làm đơn đổi trạng thái ngay lúc tạo: Đang giao hàng, hoặc Chờ xuất kho nếu khách tự lấy.</figcaption></figure>
+</section>
+
+<section class="band">
+<h2>Tiền chạy theo đơn</h2>
+<table class="stack"><thead><tr><th>Lúc</th><th>Ví khách</th><th>Quỹ công ty và công nợ</th></tr></thead><tbody>
+<tr><td>Đặt cọc</td><td>Đóng băng tiền cọc. Cọc = mức cọc × (tiền hàng + phí tạm tính).</td><td>Chưa đổi.</td></tr>
+<tr><td>Kế toán duyệt mã NCC</td><td>Chưa đổi.</td><td>Trừ quỹ gắn với tài khoản mua hàng, ghi phiếu chi.</td></tr>
+<tr><td>Kho cân kiện</td><td>Chưa đổi.</td><td>Tính lại phí vận chuyển, cộng vào giá trị đơn.</td></tr>
+<tr><td>Duyệt hoặc hoàn thành phiếu giao</td><td>Trừ số phải thu trên phiếu. Tiền mặt được nạp vào ví rồi mới trừ.</td><td>Tiền mặt vào quỹ đã chọn. Thu thiếu thì phần còn lại là nợ của đơn.</td></tr>
+<tr><td>Đơn sang Nhận hàng</td><td>Khấu trừ cọc đóng băng, phần cọc thừa trả lại ví.</td><td>Còn nợ thì chưa hoàn thành được; thu ở màn Tất toán tiền.</td></tr>
+</tbody></table>
+</section>
+
+<section class="band steel">
+<h2>Các nhánh ngoài đường chính</h2>
+<table class="stack"><thead><tr><th>Nhánh</th><th>Xảy ra khi</th><th>Kết quả</th></tr></thead><tbody>
+<tr><td>Hủy đơn</td><td>Từ Mới tạo tới Đã thanh toán. Từ Shop/Xưởng giao trở đi không hủy được.</td><td>Trả lại toàn bộ cọc, hủy yêu cầu thanh toán còn treo. Nếu đã trả shop thì tạo khoản chờ shop hoàn.</td></tr>
+<tr><td>Thất lạc</td><td>Mọi kiện của đơn đã báo mất, hoặc nhân viên chuyển tay từ Kho QT nhận trở đi.</td><td>Đơn sang Thất lạc, tự tạo khiếu nại bồi thường. Cọc vẫn đóng băng tới khi khiếu nại xử lý xong. Chỉ mất một phần kiện thì đơn đi tiếp, tạo khiếu nại cho kiện mất.</td></tr>
+<tr><td>Kiện vô chủ</td><td>Kho QT nhận kiện có mã vận đơn không khớp đơn nào.</td><td>Ghép vào đơn. Đơn mua hộ phải có mã NCC đã thanh toán; đơn ký gửi thì không cần.</td></tr>
+<tr><td>Nhiều mã NCC</td><td>Một đơn mua ở nhiều shop.</td><td>Đơn chỉ sang Đã thanh toán khi mọi mã còn hiệu lực đã được duyệt, rồi nhảy theo kiện đi xa nhất.</td></tr>
+<tr><td>Kiện bị giữ ở kho đích</td><td>Nhầm kho, trùng mã, bị khóa, vô chủ, thiếu cân hoặc kích thước, sai cân, chưa kiểm đếm.</td><td>Kiện không sang Chờ giao. Nhầm kho thì lập phiếu điều chuyển hoặc đổi kho khách chọn.</td></tr>
+<tr><td>Hủy chứng từ kho</td><td>Hủy phiếu nhập, phiếu xuất, phiếu nhập kho đích khi kiện chưa được xử lý tiếp.</td><td>Kiện lùi một bước. Đơn lùi theo nếu không còn kiện nào ở bước đó.</td></tr>
+<tr><td>Việc tự động</td><td>1 giờ 30 mỗi đêm, mặc định đều tắt.</td><td>Nhắc cọc, hủy đơn quá hạn cọc, hoàn thành đơn đã nhận hàng đủ số ngày và hết nợ.</td></tr>
+</tbody></table>
+</section>
+
+<script>{
+const LW=256,RH=96,T=58,BW=220,BH=72,W=LW*5;
+const lanes=['Khách (portal)','Mua hàng (CMS)','Kế toán','Kho quốc tế','Kho đích'];
+// [hàng, cột, tiêu đề, dòng 1, dòng 2, là trạng thái đơn]
+const N=[
+[0,0,'Chờ báo giá','Khách gửi yêu cầu báo giá','hàng ngoài Taobao, 1688, Tmall',1],
+[1,1,'Đã báo giá','Nhập giá từng sản phẩm','hiệu lực 48 giờ',1],
+[2,0,'Mới tạo (giỏ hàng)','Từ extension, form portal','hoặc báo giá đã đồng ý',1],
+[3,0,'Đã đặt cọc','Khách cọc từ ví','ví đóng băng tiền cọc',1],
+[4,0,'Chờ xác nhận','Chỉ khi có link đổi giá,','số lượng cần khách đồng ý',1],
+[4,1,'Đang mua hàng','Nhận hoặc được giao đơn','nhập mã đơn NCC',1],
+[5,2,'Chờ thanh toán','Có yêu cầu thanh toán','cho từng mã đơn NCC',1],
+[6,2,'Đã thanh toán','Duyệt đủ các mã NCC','trừ quỹ, ghi phiếu chi',1],
+[7,0,'Tạo đơn ký gửi','Khách hoặc nhân viên tạo','khai sẵn mã vận đơn',0],
+[7,1,'Shop/Xưởng giao','Có mã vận đơn','kiện: Shop/xưởng giao',1],
+[8,3,'Kho QT nhận','Phiếu nhập, cân đo','kiện: Kho nhận',1],
+[9,3,'Kiểm đếm, PutAway','Đóng gỗ nếu có dịch vụ','kiện: Trong kho',0],
+[10,3,'Đóng bao','Chặn vô chủ, trùng mã','kiện: Đã đóng bao',0],
+[11,3,'Đang vận chuyển','Phiếu xuất kho theo bao','kiện: Đang vận chuyển',1],
+[12,4,'Nhập kho đích','Nhập nhanh hoặc theo phiếu','kiện: Kho đích nhận',0],
+[13,4,'Chờ giao hàng','Có kiện check đạt','kiện: Chờ giao',1],
+[14,0,'Khách tạo phiếu giao','Chọn kiện, địa chỉ','gửi phiếu chờ duyệt',0],
+[14,4,'Tạo phiếu giao','Gom kiện, tính tiền thu','kiện: Yêu cầu giao',0],
+[15,4,'Đang giao hàng','Duyệt phiếu, trừ ví','khách tự lấy: Chờ xuất kho',1],
+[16,4,'Nhận hàng','Hoàn thành phiếu đủ kiện','tất toán cọc; kiện: Nhận kiện',1],
+[17,2,'Hoàn thành','Chỉ khi đơn hết nợ','bấm tay, tất toán hoặc tự động',1]];
+const cx=l=>l*LW+LW/2,top=r=>T+r*RH,mid=r=>top(r)+BH/2,L=l=>cx(l)-BW/2,R=l=>cx(l)+BW/2;
+const H=T+18*RH;
+const line=(d,back,both)=>`<path d="${d}" fill="none" stroke="var(${back?'--red':'--ink'})" stroke-width="2" ${back?'stroke-dasharray="6 5"':''} marker-end="url(#${back?'b':'a'})" ${both?'marker-start="url(#a)"':''}/>`;
+const text=(x,y,s,a='middle',c='--ink',w=400,z=13)=>`<text x="${x}" y="${y}" text-anchor="${a}" fill="var(${c})" font-size="${z}" font-weight="${w}">${s}</text>`;
+const down=(r,l)=>line(`M${cx(l)} ${top(r)+BH}V${top(r+1)-2}`);
+// ra cạnh bên rồi rẽ xuống đầu ô đích
+const turn=(r,l,r2,l2,s)=>{const x=l2>l?R(l):L(l);return line(`M${x} ${mid(r)}H${cx(l2)}V${top(r2)-2}`)+text((x+cx(l2))/2,mid(r)-8,s)};
+let s='<defs>'+[['a','--ink'],['b','--red']].map(([i,c])=>`<marker id="${i}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(${c})"/></marker>`).join('')+'</defs>';
+s+=lanes.map((n,i)=>`<rect x="${i*LW}" width="${LW}" height="${H}" fill="var(${i%2?'--steel':'--pale'})"/>`+text(cx(i),32,n,'middle','--ink',600,16)).join('');
+s+=turn(0,0,1,1,'báo giá')+turn(1,1,2,0,'khách đồng ý')+down(2,0)+turn(3,0,4,1,'nhận đơn')
++line(`M${R(0)+2} ${mid(4)}H${L(1)-2}`,0,1)+turn(4,1,5,2,'gửi kế toán')
++line(`M${L(2)} ${mid(5)}H${cx(1)}V${top(4)+BH+2}`,1)+text((L(2)+cx(1))/2,mid(5)-8,'từ chối','middle','--red')
++down(5,2)+turn(6,2,7,1,'shop gửi hàng')+line(`M${R(0)} ${mid(7)}H${L(1)-2}`)
++turn(7,1,8,3,'hàng tới kho QT')+down(8,3)+down(9,3)+down(10,3)+turn(11,3,12,4,'bao tới nơi')
++down(12,4)+down(13,4)+down(14,4)+down(15,4)+line(`M${R(0)} ${mid(14)}H${L(4)-2}`)+text(cx(2),mid(14)-8,'kho duyệt phiếu của khách')
++line(`M${R(4)} ${mid(15)}H${W-7}V${mid(13)}H${R(4)+2}`,1)
++text(L(4)-10,mid(15)-3,'hủy phiếu hoặc còn kiện chưa giao:','end','--red')+text(L(4)-10,mid(15)+15,'đơn quay lại Chờ giao hàng','end','--red')
++turn(16,4,17,2,'thu đủ tiền');
+s+=N.map(([r,l,t,a,b,k])=>`<rect x="${L(l)}" y="${top(r)}" width="${BW}" height="${BH}" fill="var(--box)" stroke="var(--ink)" stroke-width="${k?2.5:1}"/>`+text(cx(l),top(r)+22,t,'middle','--ink',600,16)+text(cx(l),top(r)+42,a)+text(cx(l),top(r)+60,b,'middle','--dim')).join('');
+const el=document.getElementById('flow');el.setAttribute('viewBox',`0 0 ${W} ${H}`);el.innerHTML=s;
+}</script></body></html>
